@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المصالح المرافقة وممثلو الكليات (1275) - جامعة USTHB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[lang="fr"] body,
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      background-color: #f3fdff;
+    }
+  </style>
+</head>
+<body class="text-[#19243a] antialiased min-h-screen flex flex-col">
+  <div id="shared-navbar"></div>
+
+  <!-- Header: USTHB (#3452b5, #4d67be) + TechInnov (#293a82, #3c57a6, #fa9a21) -->
+  <header style="background: linear-gradient(to left, #293a82, #3452b5, #3c57a6);" class="text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 text-center sm:text-start">
+        <!-- شعار حاضنة TechInnov وجامعة USTHB -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white p-1.5 shadow-md border-2 border-[#fa9a21] flex items-center justify-center overflow-hidden">
+            <img src="images/logo-incubateur.png" alt="TechInnov Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i data-lucide="rocket" class="w-7 h-7 text-[#3c57a6] hidden"></i>
+          </div>
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white p-1.5 shadow-md border-2 border-[#4d67be] flex items-center justify-center overflow-hidden">
+            <img src="images/logo-usthb.png" alt="USTHB Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-[#3452b5] hidden"></i>
+          </div>
+        </div>
+        <div>
+          <h1 data-i18n="headerTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">المصالح المرافقة وممثلو الكليات (1275)</h1>
+          <p data-i18n="headerSubtitle" class="text-xs sm:text-sm text-[#e7f9fd] mt-0.5">جامعة هواري بومدين للعلوم والتكنولوجيا (USTHB)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="inline-flex items-center bg-white/10 p-1 rounded-xl border border-white/15 backdrop-blur-xs">
+          <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors bg-white text-[#293a82] cursor-pointer">
+            العربية
+          </button>
+          <button onclick="setLanguage('fr')" id="btn-fr" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors text-white hover:bg-white/10 cursor-pointer">
+            FR
+          </button>
+          <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors text-white hover:bg-white/10 cursor-pointer">
+            EN
+          </button>
+        </div>
+        <a href="index.html" data-nav-page="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15 backdrop-blur-xs">
+          <i class="back-arrow-icon w-4 h-4 text-[#fa9a21]" data-lucide="arrow-right"></i>
+          <span data-i18n="backHomeBtn">العودة إلى الصفحة الرئيسية</span>
+        </a>
+        <a href="guide.html" data-nav-page="guide.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#fa9a21] hover:bg-[#e3993a] text-[#19243a] text-xs sm:text-sm font-extrabold transition-colors shadow-xs">
+          <i class="back-arrow-icon w-4 h-4" data-lucide="arrow-right"></i>
+          <span data-i18n="backBtn">العودة إلى دليل الحاضنة (1275)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+    <!-- Search Bar -->
+    <div class="mb-8 max-w-2xl mx-auto">
+      <div class="relative">
+        <i id="searchIcon" data-lucide="search" class="w-5 h-5 text-[#3c57a6] absolute right-4 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="searchInput"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="ابحث عن مصلحة (CATI, CDE, NESDA...) أو اسم كلية..."
+          class="w-full pr-12 pl-4 py-3.5 rounded-2xl bg-white border border-[#719cac]/40 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#3c57a6] text-sm text-[#19243a]"
+        />
+      </div>
+    </div>
+
+    <!-- Support Services Section -->
+    <section class="mb-12">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-2 h-7 bg-[#3c57a6] rounded-full"></span>
+        <h2 data-i18n="servicesSectionTitle" class="text-lg sm:text-xl font-extrabold text-[#19243a]">الهيئات والمصالح المرافقة داخل الجامعة</h2>
+      </div>
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 9 Faculties Section (USTHB #3452b5, #4d67be + TechInnov #fa9a21) -->
+    <section>
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white p-1 border border-[#3452b5]/30 shadow-2xs flex items-center justify-center shrink-0">
+            <img src="images/logo-usthb.png" alt="USTHB" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i data-lucide="landmark" class="w-4 h-4 text-[#3452b5] hidden"></i>
+          </div>
+          <h2 data-i18n="facultiesSectionTitle" class="text-lg sm:text-xl font-extrabold text-[#19243a]">ممثلو لجنة القرار 1275 عبر الكليات (9 كليات)</h2>
+        </div>
+        <span data-i18n="facultiesBadge"
+          title="المرافقة البيداغوجية والتقنية وتوجيه الطلبة نحو الهياكل الداعمة (الحاضنة، المقاولاتية، الابتكار)"
+          class="text-xs font-bold px-3 py-1 rounded-full bg-[#3452b5]/10 text-[#3452b5] border border-[#3452b5]/30 cursor-help">
+          نقاط الاتصال البيداغوجية والإدارية
+        </span>
+      </div>
+      <div id="facultiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Footer: Guichet Unique Dark (#19243a) + TechInnov Accents -->
+  <footer class="bg-[#19243a] text-slate-400 text-xs py-6 mt-12 border-t border-[#4b5c88]/40">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footerCopy" class="text-slate-300">© 2026 حاضنة أعمال جامعة هواري بومدين للعلوم والتكنولوجيا (TechInnov - USTHB)</p>
+      <a href="index.html" data-nav-page="index.html" data-i18n="footerLink" class="text-[#fa9a21] font-bold hover:underline">الرجوع إلى الصفحة الرئيسية</a>
+    </div>
+  </footer>
+
+  <script src="navbar.js"></script>
+
+  <script>
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    let currentLang = urlLang || localStorage.getItem("usthb_lang") || "ar";
+
+    const uiTranslations = {
+      ar: {
+        pageTitle: "المصالح المرافقة وممثلو الكليات (1275) - جامعة USTHB",
+        navTitle: "روابط الرقمية لحاضنة USTHB-TECHINNOV",
+        menuLabel: "القائمة",
+        navHome: "الرئيسية (FAQ)",
+        navServices: "المرافق والهيئات",
+        navGuide: "دليل الحاضنة 1275",
+        headerTitle: "المصالح المرافقة وممثلو الكليات (1275)",
+        headerSubtitle: "جامعة هواري بومدين للعلوم والتكنولوجيا (USTHB)",
+        backHomeBtn: "العودة إلى الصفحة الرئيسية",
+        backBtn: "العودة إلى دليل الحاضنة (1275)",
+        searchPlaceholder: "ابحث عن مصلحة (CATI, CDE, NESDA...) أو اسم كلية...",
+        servicesSectionTitle: "الهيئات والمصالح المرافقة داخل الجامعة",
+        facultiesSectionTitle: "ممثلو لجنة القرار 1275 عبر الكليات (9 كليات)",
+        facultiesBadge: "نقاط الاتصال البيداغوجية والإدارية",
+        committeeTag: "لجنة 1275",
+        footerCopy: "© 2026 حاضنة أعمال جامعة هواري بومدين للعلوم والتكنولوجيا (TechInnov - USTHB)",
+        footerLink: "الرجوع إلى الصفحة الرئيسية"
+      },
+      fr: {
+        pageTitle: "Services d'accompagnement & Représentants des Facultés (1275) - USTHB",
+        navTitle: "Liens numériques de l'incubateur USTHB-TECHINNOV",
+        menuLabel: "Menu",
+        navHome: "Accueil (FAQ)",
+        navServices: "Services & Dispositifs",
+        navGuide: "Guide Incubateur 1275",
+        headerTitle: "Services d'accompagnement & Facultés (1275)",
+        headerSubtitle: "Université des Sciences et de la Technologie Houari Boumediene (USTHB)",
+        backHomeBtn: "Retour à l'accueil (FAQ)",
+        backBtn: "Retour au guide Incubateur 1275",
+        searchPlaceholder: "Rechercher un service (CATI, CDE, NESDA...) ou une faculté...",
+        servicesSectionTitle: "Structures et services d'accompagnement au sein de l'université",
+        facultiesSectionTitle: "Représentants de la commission 1275 par faculté (9 Facultés)",
+        facultiesBadge: "Points de contact pédagogiques et administratifs",
+        committeeTag: "Commission 1275",
+        footerCopy: "© 2026 Incubateur de l'USTHB (TechInnov - USTHB)",
+        footerLink: "Retour à l'accueil"
+      },
+      en: {
+        pageTitle: "Support Services & Faculty Representatives (Decree 1275) - USTHB",
+        navTitle: "Digital Links of USTHB-TECHINNOV Incubator",
+        menuLabel: "Menu",
+        navHome: "Home (FAQ)",
+        navServices: "Services & Entities",
+        navGuide: "Incubator Guide 1275",
+        headerTitle: "Support Services & Faculties (1275)",
+        headerSubtitle: "University of Sciences and Technology Houari Boumediene (USTHB)",
+        backHomeBtn: "Back to Home (FAQ)",
+        backBtn: "Back to Incubator Guide 1275",
+        searchPlaceholder: "Search for a service (CATI, CDE, NESDA...) or faculty...",
+        servicesSectionTitle: "Support Bodies & Services within the University",
+        facultiesSectionTitle: "Decree 1275 Committee Representatives (9 Faculties)",
+        facultiesBadge: "Pedagogical & Administrative Contact Points",
+        committeeTag: "Committee 1275",
+        footerCopy: "© 2026 USTHB Business Incubator (TechInnov - USTHB)",
+        footerLink: "Back to Home Page"
+      }
+    };
+
+    const supportServices = [
+      {
+        // Guichet Unique Colors: #458aa7, #19243a, #e7f9fd, #719cac
+        id: "guichet-unique",
+        img: "images/logo-guichet.png",
+        acronym: "Guichet Unique",
+        icon: "door-open",
+        fallbackSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="40" height="40" rx="10" fill="#e7f9fd"/>
+          <path d="M16 36V14C16 12.8954 16.8954 12 18 12H30C31.1046 12 32 12.8954 32 14V36" stroke="#19243a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 36H36" stroke="#458aa7" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="27" cy="24" r="2" fill="#458aa7"/>
+          <path d="M21 20L24 24L21 28" stroke="#458aa7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        theme: {
+          primary: "#458aa7",
+          dark: "#19243a",
+          lightBg: "#e7f9fd",
+          border: "#458aa7",
+          checkColor: "#458aa7"
+        },
+        title: {
+          ar: "الشباك الوحيد (Guichet Unique)",
+          fr: "Guichet Unique",
+          en: "One-Stop Shop (Guichet Unique)"
+        },
+        role: {
+          ar: "توجيه واستقبال الطلبة، تبسيط الإجراءات الإدارية، وتسهيل الربط بين الطالب ومختلف هيئات المرافقة والتمويل داخل الجامعة وخارجها.",
+          fr: "Accueil et orientation des étudiants, simplification des démarches administratives et mise en relation avec les organismes d'accompagnement et de financement.",
+          en: "Welcoming and guiding students, simplifying administrative procedures, and connecting them with internal and external support and funding bodies."
+        },
+        services: {
+          ar: [
+            "الاستقبال والتوجيه الأولي لحاملي الأفكار والمشاريع.",
+            "تسهيل الإجراءات الإدارية والوثائق الخاصة بالمؤسسات الناشئة والمصغرة.",
+            "التنسيق المباشر مع الهيئات الوزارية والولائية المرافقة."
+          ],
+          fr: [
+            "Accueil et orientation initiale des porteurs d'idées et de projets.",
+            "Facilitation des procédures administratives pour startups et micro-entreprises.",
+            "Coordination directe avec les organismes ministériels et locaux."
+          ],
+          en: [
+            "Initial reception and guidance for project and idea holders.",
+            "Facilitating administrative paperwork for startups and micro-enterprises.",
+            "Direct coordination with ministerial and regional support agencies."
+          ]
+        },
+        location: {
+          ar: "الشباك الوحيد / المكتب رقم 16 الطابق الأول",
+          fr: "Guichet unique / Bureau n° 16, 1er étage",
+          en: "One-Stop Shop / Office No. 16, First Floor"
+        },
+        contact: {
+          ar: "متاح خلال أوقات الاستقبال الرسمية",
+          fr: "Disponible durant les horaires officiels de réception",
+          en: "Available during official reception hours"
+        }
+      },
+      {
+        // CATI Colors: #0d46a5, #03a653, #fef102, #f8f69e
+        id: "cati",
+        img: "images/logo-cati.png",
+        acronym: "CATI",
+        icon: "shield-check",
+        fallbackSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="20" fill="#f8f69e"/>
+          <path d="M24 10C18.477 10 14 14.477 14 20C14 23.62 15.925 26.79 18.8 28.54C19.35 28.88 19.75 29.43 19.86 30.07L20 31H28L28.14 30.07C28.25 29.43 28.65 28.88 29.2 28.54C32.075 26.79 34 23.62 34 20C34 14.477 29.523 10 24 10Z" fill="#fef102" stroke="#0d46a5" stroke-width="2.2"/>
+          <path d="M20 35H28M21.5 38H26.5" stroke="#03a653" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M21 20L23 22L27.5 17.5" stroke="#03a653" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        theme: {
+          primary: "#0d46a5",
+          dark: "#0d46a5",
+          lightBg: "#f8f69e",
+          border: "#03a653",
+          checkColor: "#03a653"
+        },
+        title: {
+          ar: "مركز الدعم التكنولوجي والابتكار (CATI)",
+          fr: "Centre d'Appui à la Technologie et à l'Innovation (CATI)",
+          en: "Technology and Innovation Support Center (TISC)"
+        },
+        role: {
+          ar: "مرافقة الباحثين والطلبة في حماية الملكية الصناعية والفكرية بالتنسيق مع المعهد الوطني الجزائري للملكية الصناعية (INAPI).",
+          fr: "Accompagnement des chercheurs et étudiants dans la protection de la propriété industrielle et intellectuelle en coordination avec l'INAPI.",
+          en: "Supporting researchers and students in protecting industrial and intellectual property in coordination with INAPI."
+        },
+        services: {
+          ar: [
+            "البحث في قواعد بيانات براءات الاختراع العالمية (حالة التقنية السابقة).",
+            "المساعدة في صياغة وإيداع طلبات براءات الاختراع.",
+            "تسجيل العلامات التجارية، الرسوم، والنماذج الصناعية للمشاريع."
+          ],
+          fr: [
+            "Recherche d'antériorité dans les bases de données mondiales de brevets.",
+            "Aide à la rédaction et au dépôt des demandes de brevets d'invention.",
+            "Enregistrement des marques, dessins et modèles industriels."
+          ],
+          en: [
+            "Prior art searches in global patent databases.",
+            "Assistance in drafting and filing patent applications.",
+            "Registration of trademarks, industrial designs, and models."
+          ]
+        },
+        location: {
+          ar: "مركز الدعم التكنولوجي والابتكار / المكتب رقم 17 الطابق الأول",
+          fr: "Centre d'Appui à la Technologie et à l'Innovation (CATI) / Bureau n° 17, 1er étage",
+          en: "Technology and Innovation Support Center (TISC) / Office No. 17, 1st floor"
+        },
+        contact: {
+          ar: "متاح خلال أوقات الاستقبال الرسمية",
+          fr: "Disponible durant les horaires officiels de réception",
+          en: "Available during official reception hours"
+        }
+      },
+      {
+        // CDE Colors: #17d1bc, #2ec2b4, #33bba9, #ccffff, #c4a600
+        id: "cde",
+        img: "images/logo-cde.png",
+        acronym: "CDE",
+        icon: "briefcase",
+        fallbackSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="40" height="40" rx="10" fill="#ccffff"/>
+          <path d="M14 32L21 24L26 28L34 16" stroke="#17d1bc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 16H34V22" stroke="#2ec2b4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="32" r="2.5" fill="#c4a600"/>
+        </svg>`,
+        theme: {
+          primary: "#2ec2b4",
+          dark: "#19243a",
+          lightBg: "#ccffff",
+          border: "#17d1bc",
+          checkColor: "#17d1bc"
+        },
+        title: {
+          ar: "مركز تطوير المقاولاتية (CDE)",
+          fr: "Centre de Développement de l'Entrepreneuriat (CDE)",
+          en: "Entrepreneurship Development Center (CDE)"
+        },
+        role: {
+          ar: "نشر الثقافة المقاولاتية وتكوين الطلبة الراغبين في إنشاء مؤسسات مصغرة كلاسيكية أو حرفية أو خدماتية خارج إطار المشاريع الابتكارية.",
+          fr: "Diffusion de la culture entrepreneuriale et formation des étudiants souhaitant créer des micro-entreprises classiques, artisanales ou de services.",
+          en: "Promoting entrepreneurial culture and training students aiming to establish classic, craft, or service-based micro-enterprises."
+        },
+        services: {
+          ar: [
+            "دورات تدريبية مكثفة في التسيير المقاولاتي وإعداد مخطط الأعمال (Business Plan).",
+            "التحضير للحصول على شهادة التأهيل المقاولاتي.",
+            "مرافقة ملفات التمويل الموجهة لإنشاء المؤسسات المصغرة."
+          ],
+          fr: [
+            "Formations intensives en gestion entrepreneuriale et élaboration de Business Plan.",
+            "Préparation à l'obtention de l'attestation de qualification entrepreneuriale.",
+            "Accompagnement des dossiers de financement pour micro-entreprises."
+          ],
+          en: [
+            "Intensive training in entrepreneurial management and Business Plan drafting.",
+            "Preparation for obtaining the entrepreneurial qualification certificate.",
+            "Supporting funding applications for micro-enterprise creation."
+          ]
+        },
+        location: {
+          ar: "مركز تطوير المقاولاتية / المكتب رقم 14 الطابق الأول",
+          fr: "Centre de développement de l'entrepreneuriat / Bureau n° 14, 1er étage",
+          en: "Entrepreneurship Development Center / Office No. 14, First Floor"
+        },
+        contact: {
+          ar: "متاح خلال أوقات الاستقبال الرسمية",
+          fr: "Disponible durant les horaires officiels de réception",
+          en: "Available during official reception hours"
+        }
+      },
+      {
+        // NESDA Colors: Purple theme
+        id: "nesda",
+        img: "images/logo-nesda.png",
+        acronym: "NESDA",
+        icon: "landmark",
+        fallbackSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="40" height="40" rx="10" fill="#f5f3ff"/>
+          <path d="M24 11L36 18H12L24 11Z" fill="#6d28d9"/>
+          <path d="M16 21V32M24 21V32M32 21V32" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 35H36" stroke="#4c1d95" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        theme: {
+          primary: "#6d28d9",
+          dark: "#4c1d95",
+          lightBg: "#f5f3ff",
+          border: "#7c3aed",
+          checkColor: "#6d28d9"
+        },
+        title: {
+          ar: "الوكالة الوطنية لدعم وتنمية المقاولاتية (NESDA)",
+          fr: "Agence Nationale d'Appui et de Développement de l'Entrepreneuriat (NESDA)",
+          en: "National Agency for Entrepreneurship Support and Development (NESDA)"
+        },
+        role: {
+          ar: "الجهاز العمومي المكلف بتمويل ومرافقة الشباب حاملي المشاريع لإنشاء وتوسيع المؤسسات المصغرة (سابقاً ANADE).",
+          fr: "Dispositif public chargé du financement et de l'accompagnement des jeunes porteurs de projets pour la création de micro-entreprises (ex-ANADE).",
+          en: "Public agency responsible for financing and supporting young project holders in creating and expanding micro-enterprises (formerly ANADE)."
+        },
+        services: {
+          ar: [
+            "تمويل إنشاء المؤسسات المصغرة بصيغ تمويل ميسرة.",
+            "المرافقة التقنية والمالية قبل وبعد إنشاء المؤسسة.",
+            "تقديم امتيازات جبائية وشبه جبائية للمؤسسات الناشئة والمصغرة."
+          ],
+          fr: [
+            "Financement de la création de micro-entreprises avec des formules avantageuses.",
+            "Accompagnement technique et financier avant et après la création.",
+            "Octroi d'avantages fiscaux et parafiscaux."
+          ],
+          en: [
+            "Financing micro-enterprise creation with facilitated funding schemes.",
+            "Technical and financial mentoring before and after company launch.",
+            "Granting tax and parafiscal incentives."
+          ]
+        },
+        location: {
+          ar: "الملحقة / الشباك الممثل لدى جامعة / المكتب رقم 8 الطابق الأول",
+          fr: "Antenne / Guichet représentant auprès de l'université / Bureau n° 8, 1er étage",
+          en: "ANNEX / Representative Desk at the university / Office No. 08, 1st Floor"
+        },
+        contact: {
+          ar: "عبر الشباك الوحيد أو مركز تطوير المقاولاتية (CDE)",
+          fr: "Via le Guichet Unique ou le CDE",
+          en: "Via the One-Stop Shop or CDE"
+        }
+      }
+    ];
+
+    const faculties1275 = [
+      {
+        code: "FGC",
+        name: {
+          ar: "كلية الهندسة المدنية",
+          fr: "Faculté de Génie Civil",
+          en: "Faculty of Civil Engineering"
+        },
+        repName: {
+          ar: "كرفاح إلياس خليفة",
+          fr: "KERFAH Ilyes Khelifa",
+          en: "Ilyes Khelifa KERFAH"
+        },
+        office: {
+          ar: "رئيس لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "ikhelifa.kerfah@gmail.com"
+      },
+      {
+        code: "FGMGP",
+        name: {
+          ar: "كلية الهندسة الميكانيكية وهندسة الطرائق",
+          fr: "Faculté de Génie Mécanique et Génie des Procédés",
+          en: "Faculty of Mechanical and Process Engineering"
+        },
+        repName: {
+          ar: "زكاوي شمس الدين",
+          fr: "ZEKKAOUI Chemseddine",
+          en: "Chemseddine ZEKKAOUI"
+        },
+        office: {
+          ar: "رئيس لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "ch.zekkaoui@gmail.com"
+      },
+      {
+        code: "FGE",
+        name: {
+          ar: "كلية الهندسة الكهربائية",
+          fr: "Faculté de Génie Électrique",
+          en: "Faculty of Electrical Engineering"
+        },
+        repName: {
+          ar: "بودوان إسما",
+          fr: "BOUDOUANE Isma",
+          en: "Isma BOUDOUANE"
+        },
+        office: {
+          ar: "رئيسة لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Présidente de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairwoman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "iboudouane@gmail.com"
+      },
+      {
+        code: "FINFO",
+        name: {
+          ar: "كلية الإعلام الآلي",
+          fr: "Faculté d'Informatique",
+          en: "Faculty of Computer Science"
+        },
+        repName: {
+          ar: "يفريحي ابتسام",
+          fr: "FRIHI Ibtissem",
+          en: "Ibtissem FRIHI"
+        },
+        office: {
+          ar: "رئيسة لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Présidente de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairwoman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "i.frihi@gmail.com"
+      },
+      {
+        code: "FMATH",
+        name: {
+          ar: "كلية الرياضيات",
+          fr: "Faculté de Mathématiques",
+          en: "Faculty of Mathematics"
+        },
+        repName: {
+          ar: "شايب العين ياسين",
+          fr: "CHAIBLAIN Yacine",
+          en: "Yacine CHAIBLAIN"
+        },
+        office: {
+          ar: "رئيس لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "chaiblaineyacine@gmail.com"
+      },
+      {
+        code: "FPHY",
+        name: {
+          ar: "كلية الفيزياء",
+          fr: "Faculté de Physique",
+          en: "Faculty of Physics"
+        },
+        repName: {
+          ar: "حمود عبد الرحيم",
+          fr: "HAMMOUD Abderrahim",
+          en: "Abderrahim HAMMOUD"
+        },
+        office: {
+          ar: "رئيس لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "hamoud.rahim@gmail.com"
+      },
+      {
+        code: "FCHIM",
+        name: {
+          ar: "كلية الكيمياء",
+          fr: "Faculté de Chimie",
+          en: "Faculty of Chemistry"
+        },
+        repName: {
+          ar: "رباحي أمال",
+          fr: "RABAHI Amal",
+          en: "Amal RABAHI"
+        },
+        office: {
+          ar: "رئيسة لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Présidente de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairwoman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "amal_rabahi@yahoo.fr"
+      },
+      {
+        code: "FSB",
+        name: {
+          ar: "كلية العلوم البيولوجية",
+          fr: "Faculté des Sciences Biologiques",
+          en: "Faculty of Biological Sciences"
+        },
+        repName: {
+          ar: "ملاك ليليا",
+          fr: "MELLAK Lylia",
+          en: "Lylia MELLAK"
+        },
+        office: {
+          ar: "رئيس(ة) لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président(e) de la commission 1275 de la faculté – 2025-2026",
+          en: "Chair of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "mellak.lylia@gmail.com"
+      },
+      {
+        code: "FSTGAT",
+        name: {
+          ar: "كلية علوم الأرض والجغرافيا والتهيئة العمرانية",
+          fr: "Faculté des Sciences de la Terre, de la Géographie et de l'Aménagement du Territoire",
+          en: "Faculty of Earth Sciences, Geography and Spatial Planning"
+        },
+        repName: {
+          ar: "باكلي أبو اليقظان",
+          fr: "BAKELLI Aboulyakdane",
+          en: "Aboulyakdane BAKELLI"
+        },
+        office: {
+          ar: "رئيس لجنة القرار 1275 على مستوى الكلية – 2025-2026",
+          fr: "Président de la commission 1275 de la faculté – 2025-2026",
+          en: "Chairman of the Faculty Committee 1275 – 2025-2026"
+        },
+        email: "yakdane.bakelli@gmail.com"
+      }
+    ];
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    const facultiesGrid = document.getElementById("facultiesGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("usthb_lang", lang);
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.title = uiTranslations[lang].pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.remove("bg-white", "text-[#293a82]");
+        btn.classList.add("text-white");
+      });
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-white", "text-[#293a82]");
+        activeBtn.classList.remove("text-white");
+      }
+
+      const searchIcon = document.getElementById("searchIcon");
+      const backArrows = document.querySelectorAll(".back-arrow-icon");
+      if (isAr) {
+        searchIcon.classList.remove("left-4");
+        searchIcon.classList.add("right-4");
+        searchInput.classList.remove("pl-12", "pr-4");
+        searchInput.classList.add("pr-12", "pl-4");
+        backArrows.forEach(icon => icon.setAttribute("data-lucide", "arrow-right"));
+      } else {
+        searchIcon.classList.remove("right-4");
+        searchIcon.classList.add("left-4");
+        searchInput.classList.remove("pr-12", "pl-4");
+        searchInput.classList.add("pl-12", "pr-4");
+        backArrows.forEach(icon => icon.setAttribute("data-lucide", "arrow-left"));
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (uiTranslations[lang][key]) {
+          el.textContent = uiTranslations[lang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (uiTranslations[lang][key]) {
+          el.placeholder = uiTranslations[lang][key];
+        }
+      });
+
+      document.querySelectorAll("a[data-nav-page]").forEach(link => {
+        link.href = `${link.getAttribute("data-nav-page")}?lang=${lang}`;
+      });
+
+      renderContent(searchInput.value);
+    }
+
+    function renderContent(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+
+      // عرض المصالح والهيئات مع اللوجو البارز لكل مصلحة
+      const filteredServices = supportServices.filter(s =>
+        s.title[currentLang].toLowerCase().includes(q) ||
+        s.acronym.toLowerCase().includes(q) ||
+        s.role[currentLang].toLowerCase().includes(q)
+      );
+
+      servicesGrid.innerHTML = filteredServices.map(s => {
+        const t = s.theme;
+        return `
+          <div style="border-color: ${t.border}45; border-top-color: ${t.border};" class="bg-white rounded-2xl border border-t-4 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <!-- إطار الشعار الرسمي للمصلحة -->
+                  <div style="border-color: ${t.border}; box-shadow: 0 4px 12px ${t.border}20;" class="w-16 h-16 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 border-2 overflow-hidden">
+                    <img src="${s.img}" alt="${s.acronym} Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div class="hidden flex items-center justify-center w-full h-full">
+                      ${s.fallbackSvg}
+                    </div>
+                  </div>
+                  <div>
+                    <span style="color: ${t.primary}; background-color: ${t.lightBg}; border-color: ${t.border}40;" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider mb-1 border">
+                      <i data-lucide="${s.icon}" class="w-3 h-3"></i>
+                      <span>${s.acronym}</span>
+                    </span>
+                    <h3 class="text-base font-extrabold text-[#19243a] leading-snug">${s.title[currentLang]}</h3>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${s.role[currentLang]}</p>
+              <ul class="space-y-1.5 mb-4">
+                ${s.services[currentLang].map(item => `
+                  <li class="flex items-start gap-2 text-xs text-slate-700">
+                    <i data-lucide="check-circle-2" style="color: ${t.checkColor};" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+            <div style="border-color: ${t.border}25;" class="pt-3 border-t flex flex-col gap-1 text-[11px] text-slate-500">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" style="color: ${t.primary};" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>${s.location[currentLang]}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="mail" style="color: ${t.primary};" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>${s.contact[currentLang]}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // عرض الكليات التسع بألوان جامعة USTHB (#3452b5, #4d67be) + لمسة TechInnov (#fa9a21)
+      const filteredFaculties = faculties1275.filter(f =>
+        f.name.ar.toLowerCase().includes(q) ||
+        f.name.fr.toLowerCase().includes(q) ||
+        f.name.en.toLowerCase().includes(q) ||
+        f.code.toLowerCase().includes(q) ||
+        f.repName[currentLang].toLowerCase().includes(q)
+      );
+
+      facultiesGrid.innerHTML = filteredFaculties.map(f => `
+        <div class="bg-white rounded-2xl border border-[#3452b5]/25 p-4 shadow-xs hover:border-[#3452b5] hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#3452b5] text-white text-xs font-extrabold tracking-wide">${f.code}</span>
+              <span class="text-[11px] text-[#4d67be] font-bold bg-[#f3fdff] px-2 py-0.5 rounded-md border border-[#3452b5]/20">${uiTranslations[currentLang].committeeTag}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-[#19243a] mb-2 leading-snug">${f.name[currentLang]}</h3>
+          </div>
+          <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex items-center gap-2 text-[#293a82] font-bold">
+              <i data-lucide="user-check" class="w-4 h-4 text-[#fa9a21] shrink-0"></i>
+              <span>${f.repName[currentLang]}</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-600 text-[11px]">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#4d67be] shrink-0"></i>
+              <span>${f.office[currentLang]}</span>
+            </div>
+            ${f.email ? `
+            <div class="flex items-center gap-2 text-[#3c57a6] text-[11px]">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-[#3c57a6] shrink-0"></i>
+              <a href="mailto:${f.email}" class="hover:underline">${f.email}</a>
+            </div>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    searchInput.addEventListener("input", (e) => renderContent(e.target.value));
+    setLanguage(currentLang);
+  </script>
+
+  <!-- Scroll to Top Button (TechInnov Theme) -->
+  <button id="scroll-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="العودة إلى الأعلى" class="fixed bottom-16 right-4 z-50 w-11 h-11 rounded-2xl bg-[#293a82] hover:bg-[#3c57a6] text-white shadow-xl border border-[#fa9a21]/60 flex items-center justify-center transition-all duration-300 translate-y-10 opacity-0 pointer-events-none cursor-pointer group">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#fa9a21] transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const scrollBtn = document.getElementById("scroll-to-top-btn");
+      if (scrollBtn) {
+        if (window.scrollY > 300) {
+          scrollBtn.classList.remove("translate-y-10", "opacity-0", "pointer-events-none");
+        } else {
+          scrollBtn.classList.add("translate-y-10", "opacity-0", "pointer-events-none");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
