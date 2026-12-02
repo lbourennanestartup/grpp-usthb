@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النظام البيئي للمؤسسات الناشئة - USTHB-TECHINNOV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            techinnov: {
+              primary: '#3c57a6',
+              dark: '#293a82',
+              mid: '#435794',
+              muted: '#4b5c88',
+              accent: '#fa9a21',
+              accentHover: '#e3993a',
+              gold: '#e1b470',
+              light: '#f3fdff',
+              warmLight: '#fff7d6',
+            },
+            usthb: {
+              primary: '#3452b5',
+              light: '#4d67be',
+            },
+            guichet: {
+              primary: '#458aa7',
+              dark: '#19243a',
+              darker: '#1d2437',
+              muted: '#719cac',
+              light: '#e7f9fd',
+            },
+            cde: {
+              primary: '#17d1bc',
+              teal: '#19cfc3',
+              mint: '#12d4b7',
+              mid: '#2ec2b4',
+              deep: '#33bba9',
+              soft: '#40b6ad',
+              pale: '#7cd3c8',
+              light: '#ccffff',
+              gold: '#c4a600',
+            },
+            cati: {
+              blue: '#0d46a5',
+              lightBlue: '#7796cc',
+              green: '#03a653',
+              softGreen: '#70bd98',
+              yellow: '#fef102',
+              softYellow: '#f6f059',
+              paleYellow: '#f8f69e',
+              red: '#dc1b29',
+              maroon: '#892c34',
+              rose: '#a46761',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes tickerRTL {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes tickerLTR {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    html[dir="rtl"] .ticker-track {
+      display: inline-flex;
+      animation: tickerRTL 30s linear infinite;
+    }
+    html[dir="ltr"] .ticker-track {
+      display: inline-flex;
+      animation: tickerLTR 30s linear infinite;
+    }
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
+      cursor: default;
+    }
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[lang="fr"] body, html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: #f3fdff; }
+    .accordion-content {
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease-out;
+      overflow: hidden;
+    }
+    .accordion-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+    .accordion-content.expanded {
+      max-height: 1200px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-[#19243a] antialiased min-h-screen flex flex-col justify-between">
+  <!-- News Ticker: TechInnov & USTHB Palette -->
+  <div style="background: linear-gradient(to right, #293a82, #3452b5, #19243a);" class="text-white text-xs border-b border-white/15 shadow-md relative z-40 overflow-hidden flex items-stretch h-9">
+    <div class="bg-[#fa9a21] hover:bg-[#e3993a] text-[#19243a] font-extrabold px-3.5 sm:px-4 flex items-center gap-1.5 shrink-0 z-10 shadow-md select-none tracking-wide text-[11px] sm:text-xs">
+      <span class="w-2 h-2 rounded-full bg-[#19243a] animate-ping"></span>
+      <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+      <span data-i18n="tickerBadge">آخر الأخبار</span>
+    </div>
+    <div class="ticker-wrapper flex-1 overflow-hidden relative flex items-center">
+      <div id="tickerContent" class="ticker-track flex items-center gap-12 whitespace-nowrap font-medium text-[11px] sm:text-xs text-[#e7f9fd]"></div>
+    </div>
+  </div>
+
+  <div id="shared-navbar"></div>
+
+  <div>
+    <!-- Header: USTHB (#3452b5, #4d67be) + TechInnov (#293a82, #3c57a6, #fa9a21) -->
+    <header style="background: linear-gradient(to left, #293a82, #3452b5, #3c57a6);" class="text-white shadow-lg relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(250,154,33,0.18),transparent_50%)] pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/15">
+          <div class="flex flex-col sm:flex-row items-center gap-4 text-center md:text-start">
+            <!-- Logos USTHB & TechInnov -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 shadow-md border-2 border-[#4d67be] flex items-center justify-center overflow-hidden">
+                <img src="images/logo-usthb.png" alt="Logo USTHB" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <i data-lucide="graduation-cap" class="w-8 h-8 text-[#3452b5] hidden"></i>
+              </div>
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 shadow-md border-2 border-[#fa9a21] flex items-center justify-center overflow-hidden">
+                <img src="images/logo-incubateur.png" alt="Logo TechInnov" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <i data-lucide="rocket" class="w-8 h-8 text-[#3c57a6] hidden"></i>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-center md:justify-start gap-2 text-[#e7f9fd] text-xs sm:text-sm font-semibold tracking-wide">
+                <span data-i18n="univName">جامعة العلوم والتكنولوجيا هواري بومدين</span>
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#fa9a21]"></span>
+                <span>USTHB</span>
+              </div>
+              <h1 data-i18n="headerTitle" class="text-base sm:text-lg md:text-xl font-black text-white tracking-wide leading-snug">
+                النظام البيئي للمؤسسات الناشئة (Écosystème Start-up) - USTHB-TECHINNOV
+              </h1>
+              <p data-i18n="headerSubtitle" class="text-xs sm:text-sm text-[#e7f9fd]/90 mt-1">
+                دليل التعريف بهياكل المرافقة، القرار 1275/008، ومعايير الحصول على الوسم (Label)
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center md:items-end gap-2.5 w-full md:w-auto">
+            <div class="inline-flex items-center bg-white/10 p-1 rounded-xl border border-white/15 backdrop-blur-xs">
+              <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors bg-white text-[#293a82] cursor-pointer">العربية</button>
+              <button onclick="setLanguage('fr')" id="btn-fr" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors text-white hover:bg-white/10 cursor-pointer">FR</button>
+              <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-lg text-xs font-bold transition-colors text-white hover:bg-white/10 cursor-pointer">EN</button>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2 text-start shadow-sm w-full md:w-auto">
+              <div class="flex items-center gap-2 text-[#fa9a21] text-[11px] font-bold mb-0.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span data-i18n="receptionLabel">مواعيد الاستقبال الرسمية</span>
+              </div>
+              <div data-i18n="receptionHours" class="text-white font-bold text-xs">
+                الأحد إلى الأربعاء: 09:00 - 12:00
+              </div>
+            </div>
+
+            <a href="guide.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15 backdrop-blur-xs shadow-sm w-full md:w-auto">
+              <i id="backIcon" data-lucide="arrow-right" class="w-4 h-4 text-[#fa9a21]"></i>
+              <span data-i18n="backHomeBtn">العودة إلى دليل حاضنة أعمال USTHB</span>
+            </a>
+
+            <a href="services.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-[#fa9a21] hover:bg-[#e3993a] text-[#19243a] text-xs font-extrabold transition-colors shadow-sm w-full md:w-auto">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span data-i18n="servicesBtn">ممثلو الكليات (9) والمصالح المرافقة</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5 Ecosystem Cards -->
+        <div id="ecosystemCardsRow" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 mt-6 pb-2"></div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+      <!-- Search & Controls -->
+      <div class="bg-white rounded-2xl shadow-sm border border-[#3c57a6]/20 p-4 sm:p-5 mb-8">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div class="relative w-full lg:flex-1">
+            <div id="searchIconWrap" class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-[#3c57a6]">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </div>
+            <input 
+              type="text" 
+              id="search-input" 
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="ابحث حول (1275، Label، Pitch Deck، CATI، CDE، NESDA...)"
+              class="w-full pr-11 pl-10 py-3 bg-[#f3fdff] border border-[#719cac]/40 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3c57a6] focus:bg-white transition-all text-[#19243a] placeholder-slate-400"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600 hidden cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center flex-wrap gap-2.5 w-full lg:w-auto justify-end">
+            <button onclick="expandAllGlobal()" class="px-4 py-2.5 rounded-xl border border-[#3c57a6]/30 bg-[#f3fdff] hover:bg-[#3c57a6] hover:text-white text-xs font-bold text-[#293a82] flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer group">
+              <i data-lucide="chevrons-down" class="w-4 h-4 text-[#fa9a21]"></i>
+              <span data-i18n="expandAll">توسيع الكل</span>
+            </button>
+            <button onclick="collapseAllGlobal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-[#4b5c88] flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer">
+              <i data-lucide="chevrons-up" class="w-4 h-4 text-slate-500"></i>
+              <span data-i18n="collapseAll">طي الكل</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Quick Links -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-4 mt-4 border-t border-slate-100 pb-2" id="category-quicklinks"></div>
+      </div>
+
+      <!-- FAQ Accordion Groups -->
+      <div id="faq-groups-container" class="space-y-6"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-[#3c57a6]/40 p-10 text-center my-6">
+        <h3 data-i18n="noResultsTitle" class="font-bold text-[#19243a] text-base mb-1">لم نعثر على نتائج مطابقة لبحثك</h3>
+        <button onclick="clearSearch()" data-i18n="showAllBtn" class="mt-3 px-4 py-2 bg-[#3c57a6] text-white rounded-xl text-xs font-bold hover:bg-[#293a82] transition cursor-pointer">عرض جميع الفئات</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer: Guichet Unique Dark Navy (#19243a) + TechInnov Accents -->
+  <footer class="bg-[#19243a] text-slate-400 text-xs mt-12 border-t border-[#4b5c88]/40">
+    <div class="max-w-5xl mx-auto px-4 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-white/10 text-center sm:text-start">
+        <div>
+          <div data-i18n="footerTitle" class="text-white font-bold text-sm">حاضنة أعمال تكإنوف لجامعة العلوم والتكنولوجيا هواري بومدين</div>
+          <div data-i18n="footerAddress" class="text-[#719cac] text-xs mt-0.5">باب الزوار، الجزائر العاصمة | Incubateur USTHB-TECHINNOV</div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
+          <a href="services.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#fa9a21] hover:bg-[#e3993a] text-[#19243a] text-xs font-extrabold transition-colors shadow-sm w-full sm:w-auto">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span data-i18n="servicesBtn">ممثلو الكليات (9) والمصالح المرافقة</span>
+          </a>
+          <a href="guide.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors border border-white/15 backdrop-blur-xs shadow-sm w-full sm:w-auto">
+            <i data-lucide="book-open" class="w-4 h-4 text-[#17d1bc]"></i>
+            <span data-i18n="backHomeBtn">العودة إلى دليل حاضنة أعمال USTHB</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-[11px]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="code-2" class="w-4 h-4 text-[#fa9a21]"></i>
+          <span>Conception & Design UI/UX : <strong class="text-white font-bold">Lynda Bourennane</strong></span>
+        </div>
+        <div data-i18n="footerRights">جميع الحقوق محفوظة © حاضنة أعمال جامعة هواري بومدين للعلوم والتكنولوجيا USTHB-TECHINNOV</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function initSharedNavbar() {
+      const navContainer = document.getElementById("shared-navbar");
+      if (!navContainer) return;
+      const urlParams = new URLSearchParams(window.location.search);
+      const savedLang = urlParams.get("lang") || localStorage.getItem("usthb_lang") || "ar";
+      localStorage.setItem("usthb_lang", savedLang);
+      const currentPage = window.location.pathname.split("/").pop() || "index.html";
+      const navTexts = {
+        ar: {
+          navTitle: "روابط الرقمية لحاضنة USTHB-TECHINNOV",
+          menuLabel: "القائمة",
+          navHome: "الرئيسية (FAQ)",
+          navServices: "المرافق والهيئات",
+          navGuide: "دليل الحاضنة 1275"
+        },
+        fr: {
+          navTitle: "Liens numériques de l'incubateur USTHB-TECHINNOV",
+          menuLabel: "Menu",
+          navHome: "Accueil (FAQ)",
+          navServices: "Services & Dispositifs",
+          navGuide: "Guide Incubateur 1275"
+        },
+        en: {
+          navTitle: "Digital Links of USTHB-TECHINNOV Incubator",
+          menuLabel: "Menu",
+          navHome: "Home (FAQ)",
+          navServices: "Services & Entities",
+          navGuide: "Incubator Guide 1275"
+        }
+      };
+      const t = navTexts[savedLang] || navTexts.ar;
+      const getLinkClass = (pageName) => {
+        const isActive = currentPage === pageName;
+        return isActive
+          ? "block px-3.5 py-2.5 rounded-xl bg-[#fa9a21]/20 text-[#fa9a21] border border-[#fa9a21]/40 font-bold"
+          : "block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors";
+      };
+      const buildUrl = (page) => `${page}?lang=${localStorage.getItem("usthb_lang") || savedLang}`;
+      navContainer.innerHTML = `
+        <nav class="relative bg-[#19243a] border-b border-white/15 text-white z-50 shadow-lg">
+          <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button id="mobile-menu-btn" aria-label="Menu" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors cursor-pointer focus:outline-none">
+              <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span data-i18n="menuLabel">${t.menuLabel}</span>
+            </button>
+            <a href="https://www.digitalagencey.com/techinnov" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-bold text-xs sm:text-sm text-[#fa9a21] hover:text-[#e1b470] transition-colors">
+              <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+              <span data-i18n="navTitle">${t.navTitle}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80 shrink-0"></i>
+            </a>
+          </div>
+          <div id="mobile-menu-dropdown" class="hidden absolute top-full inset-x-0 md:inset-x-auto md:start-4 md:w-72 md:mt-2 md:rounded-2xl bg-[#1d2437] border border-[#4b5c88] px-3 py-3 space-y-1.5 text-xs font-semibold shadow-2xl z-50">
+            <a href="${buildUrl('index.html')}" data-nav-page="index.html" data-i18n="navHome" class="${getLinkClass('index.html')}">${t.navHome}</a>
+            <a href="${buildUrl('services.html')}" data-nav-page="services.html" data-i18n="navServices" class="${getLinkClass('services.html')}">${t.navServices}</a>
+            <a href="${buildUrl('guide.html')}" data-nav-page="guide.html" data-i18n="navGuide" class="${getLinkClass('guide.html')}">${t.navGuide}</a>
+          </div>
+        </nav>
+      `;
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      navContainer.querySelectorAll("a[data-nav-page]").forEach(link => {
+        link.addEventListener("click", () => {
+          const latestLang = localStorage.getItem("usthb_lang") || "ar";
+          link.href = `${link.getAttribute("data-nav-page")}?lang=${latestLang}`;
+        });
+      });
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu-dropdown");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+      const toggleMenu = () => {
+        menu.classList.toggle("hidden");
+        iconOpen.classList.toggle("hidden");
+        iconClose.classList.toggle("hidden");
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target) && !menu.classList.contains("hidden")) {
+          toggleMenu();
+        }
+      });
+    }
+    initSharedNavbar();
+  </script>
+
+  <script>
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    let currentLang = urlLang || localStorage.getItem("usthb_lang") || "ar";
+    let searchQuery = "";
+    let openQuestionIds = new Set([1]);
+    let collapsedCategoryIds = new Set();
+
+    const uiTranslations = {
+      ar: {
+        pageTitle: "النظام البيئي للمؤسسات الناشئة ودليل 1275 - USTHB-TECHINNOV",
+        navTitle: "روابط الرقمية لحاضنة USTHB-TECHINNOV",
+        menuLabel: "القائمة",
+        navHome: "الرئيسية (FAQ)",
+        navServices: "المرافق والهيئات",
+        navGuide: "دليل الحاضنة 1275",
+        tickerBadge: "آخر الأخبار",
+        tickerItems: [
+          "<strong>إعلان هام:</strong> التسجيل في مشاريع القرار الوزاري 1275 / 008 يبدأ عن قريب، يرجى تحضير أفكار المشاريع وفرق العمل.",
+          "انطلاق ورشات التكوين في نموذج العمل التجاري (BMC) على مستوى حاضنة أعمال USTHB.",
+          "مواعيد الاستقبال المكتبي للطلبة: من الأحد إلى الأربعاء (من 09:00 إلى 12:00).",
+          "جلسات إرشادية حول حماية الملكية الفكرية وبراءات الاختراع بالتنسيق مع مركز CATI."
+        ],
+        univName: "جامعة العلوم والتكنولوجيا هواري بومدين",
+        headerTitle: "النظام البيئي للمؤسسات الناشئة (Écosystème Start-up) - USTHB-TECHINNOV",
+        headerSubtitle: "دليل التعريف بهياكل المرافقة، القرار 1275/008، ومعايير الحصول على الوسم (Label)",
+        receptionLabel: "مواعيد الاستقبال الرسمية",
+        receptionHours: "الأحد إلى الأربعاء: 09:00 - 12:00",
+        backHomeBtn: "العودة إلى دليل حاضنة أعمال USTHB",
+        servicesBtn: "ممثلو الكليات (9) والمصالح المرافقة",
+        searchPlaceholder: "ابحث حول (1275، Label، Pitch Deck، CATI، CDE، NESDA...)",
+        expandAll: "توسيع الكل",
+        collapseAll: "طي الكل",
+        expandCat: "توسيع الفئة",
+        collapseCat: "طي الفئة",
+        noResultsTitle: "لم نعثر على نتائج مطابقة لبحثك",
+        showAllBtn: "عرض جميع الفئات",
+        footerTitle: "حاضنة أعمال تكإنوف لجامعة العلوم والتكنولوجيا هواري بومدين",
+        footerAddress: "باب الزوار، الجزائر العاصمة | Incubateur USTHB-TECHINNOV",
+        footerRights: "جميع الحقوق محفوظة © حاضنة أعمال جامعة هواري بومدين للعلوم والتكنولوجيا USTHB-TECHINNOV"
+      },
+      fr: {
+        pageTitle: "Écosystème Start-up & Guide Arrêté 1275 - USTHB-TECHINNOV",
+        navTitle: "Liens numériques de l'incubateur USTHB-TECHINNOV",
+        menuLabel: "Menu",
+        navHome: "Accueil (FAQ)",
+        navServices: "Services & Dispositifs",
+        navGuide: "Guide Incubateur 1275",
+        tickerBadge: "Actualités",
+        tickerItems: [
+          "<strong>Annonce importante :</strong> Les inscriptions aux projets de l'Arrêté 1275 / 008 débuteront prochainement, préparez vos idées et équipes.",
+          "Lancement des ateliers de formation sur le Business Model Canvas (BMC) à l'incubateur USTHB.",
+          "Horaires de réception des étudiants : du Dimanche au Mercredi (09h00 à 12h00).",
+          "Séances d'orientation sur la propriété intellectuelle et les brevets avec le centre CATI."
+        ],
+        univName: "Université des Sciences et de la Technologie Houari Boumediene",
+        headerTitle: "Écosystème Start-up & Guide Arrêté 1275 - USTHB-TECHINNOV",
+        headerSubtitle: "Structures d'accompagnement, Arrêté 1275/008, critères de Labellisation et Pitch Deck",
+        receptionLabel: "Horaires de réception officiels",
+        receptionHours: "Dimanche au Mercredi : 09h00 - 12h00",
+        backHomeBtn: "Retour au guide de l'incubateur USTHB",
+        servicesBtn: "Représentants des 9 Facultés & Services",
+        searchPlaceholder: "Rechercher (1275, Label, Pitch Deck, CATI, CDE, NESDA...)",
+        expandAll: "Tout développer",
+        collapseAll: "Tout réduire",
+        expandCat: "Développer",
+        collapseCat: "Réduire",
+        noResultsTitle: "Aucun résultat trouvé pour votre recherche",
+        showAllBtn: "Afficher toutes les catégories",
+        footerTitle: "Incubateur TechInnov de l'USTHB",
+        footerAddress: "Bab Ezzouar, Alger | Incubateur USTHB-TECHINNOV",
+        footerRights: "Tous droits réservés © Incubateur USTHB-TECHINNOV"
+      },
+      en: {
+        pageTitle: "Startup Ecosystem & Decree 1275 Guide - USTHB-TECHINNOV",
+        navTitle: "Digital Links of USTHB-TECHINNOV Incubator",
+        menuLabel: "Menu",
+        navHome: "Home (FAQ)",
+        navServices: "Services & Entities",
+        navGuide: "Incubator Guide 1275",
+        tickerBadge: "Latest News",
+        tickerItems: [
+          "<strong>Important Notice:</strong> Registration for Ministerial Decree 1275 / 008 projects starts soon; prepare your project ideas and teams.",
+          "Launch of Business Model Canvas (BMC) training workshops at USTHB Business Incubator.",
+          "Student reception hours: Sunday to Wednesday (09:00 AM to 12:00 PM).",
+          "Guidance sessions on intellectual property and patent filing in coordination with CATI."
+        ],
+        univName: "University of Sciences and Technology Houari Boumediene",
+        headerTitle: "Startup Ecosystem & Decree 1275 Guide - USTHB-TECHINNOV",
+        headerSubtitle: "Support structures, Decree 1275/008, Label criteria, and Pitch Deck structure",
+        receptionLabel: "Official Reception Hours",
+        receptionHours: "Sunday to Wednesday: 09:00 AM - 12:00 PM",
+        backHomeBtn: "Back to USTHB Incubator Guide",
+        servicesBtn: "9 Faculties Representatives & Services",
+        searchPlaceholder: "Search (1275, Label, Pitch Deck, CATI, CDE, NESDA...)",
+        expandAll: "Expand All",
+        collapseAll: "Collapse All",
+        expandCat: "Expand",
+        collapseCat: "Collapse",
+        noResultsTitle: "No matching results found",
+        showAllBtn: "Show all categories",
+        footerTitle: "USTHB TechInnov Business Incubator",
+        footerAddress: "Bab Ezzouar, Algiers | Incubateur USTHB-TECHINNOV",
+        footerRights: "All rights reserved © USTHB-TECHINNOV Business Incubator"
+      }
+    };
+
+    // بطاقات الهيدر الخمس بألوان شعار كل هيئة
+    const ecosystemCardsData = [
+      {
+        // TechInnov: #3c57a6, #fa9a21
+        url: "https://www.facebook.com/profile.php?id=61566893240679&locale=fr_FR",
+        img: "images/logo-incubateur.png",
+        icon: "rocket",
+        iconColor: "#3c57a6",
+        accentHex: "#fa9a21",
+        title: { ar: "الحاضنة", fr: "Incubateur", en: "Incubator" },
+        sub: { ar: "USTHB-TECHINNOV", fr: "USTHB-TECHINNOV", en: "USTHB-TECHINNOV" },
+        tag: { ar: "مرافقة المشاريع", fr: "Accompagnement", en: "Project Incubation" }
+      },
+      {
+        // CATI: #0d46a5, #03a653, #fef102
+        url: "https://www.facebook.com/رابط_صفحة_cati_هنا",
+        img: "images/logo-cati.png",
+        icon: "shield-check",
+        iconColor: "#0d46a5",
+        accentHex: "#fef102",
+        title: { ar: "CATI-USTHB", fr: "CATI-USTHB", en: "CATI-USTHB" },
+        sub: { ar: "مركز الدعم التكنولوجي والابتكار", fr: "Centre d'Appui à la Technologie", en: "Tech & Innovation Support" },
+        tag: { ar: "الملكية الفكرية", fr: "Propriété Intellectuelle", en: "Intellectual Property" }
+      },
+      {
+        // CDE: #17d1bc, #2ec2b4, #ccffff
+        url: "https://www.facebook.com/cde.usthb?locale=fr_FR",
+        img: "images/logo-cde.png",
+        icon: "briefcase",
+        iconColor: "#17d1bc",
+        accentHex: "#17d1bc",
+        title: { ar: "CDE-USTHB", fr: "CDE-USTHB", en: "CDE-USTHB" },
+        sub: { ar: "مركز تطوير المقاولاتية", fr: "Centre de Développement Entrepreneuriat", en: "Entrepreneurship Center" },
+        tag: { ar: "التكوين الريادي", fr: "Formation Entrepreneuriale", en: "Startup Training" }
+      },
+      {
+        // Guichet Unique: #458aa7, #719cac, #e7f9fd
+        url: "https://www.facebook.com/StartupsHall/directory_links?locale=fr_FR",
+        img: "images/logo-guichet.png",
+        icon: "door-open",
+        iconColor: "#458aa7",
+        accentHex: "#719cac",
+        title: { ar: "الشباك الموحد", fr: "Guichet Unique", en: "One-Stop Shop" },
+        sub: { ar: "Guichet Unique-USTHB", fr: "Guichet Unique-USTHB", en: "Guichet Unique-USTHB" },
+        tag: { ar: "تسهيل الإجراءات", fr: "Facilitation Administrative", en: "Admin Facilitation" }
+      },
+      {
+        // NESDA: Purple theme
+        url: "https://www.facebook.com/profile.php?id=61586479551137&locale=fr_FR",
+        img: "images/logo-nesda.png",
+        icon: "landmark",
+        iconColor: "#7c3aed",
+        accentHex: "#c4b5fd",
+        title: { ar: "NESDA", fr: "NESDA", en: "NESDA" },
+        sub: { ar: "الوكالة الوطنية لدعم وتنمية المقاولاتية", fr: "Agence Nationale d'Appui (ex-ANADE)", en: "Entrepreneurship Agency" },
+        tag: { ar: "التمويل والمرافقة", fr: "Financement & Appui", en: "Funding & Support" }
+      }
+    ];
+
+    // فئات الأسئلة الشائعة مع تخصيص لوحة ألوان كل هيئة
+    const ecosystemCategories = [
+      {
+        // 1. USTHB Logo Colors: #3452b5, #4d67be
+        id: "decree-1275-008",
+        img: "images/logo-usthb.png",
+        icon: "file-text",
+        theme: {
+          gradient: "linear-gradient(to right, #3452b5, #4d67be)",
+          primary: "#3452b5",
+          lightBg: "#f3fdff",
+          border: "#3452b5",
+          accent: "#fa9a21",
+          quickHoverBg: "#3452b5",
+          quickText: "#ffffff"
+        },
+        shortLabel: { ar: "قرار 1275 / 008 والوسم", fr: "Arrêté 1275/008 & Label", en: "Decree 1275/008 & Label" },
+        title: {
+          ar: "الدليل الشامل: القرار الوزاري 1275 / 008، معايير الوسم (Label) وملف Pitch Deck",
+          fr: "Guide Complet : Arrêté 1275 / 008, Critères du Label & Structure Pitch Deck",
+          en: "Comprehensive Guide: Decree 1275 / 008, Label Criteria & Pitch Deck Structure"
+        },
+        subtitle: {
+          ar: "الإطار القانوني، معايير اللجنة الوطنية، البوابة الرسمية startup.dz، وهيكلة العرض التقديمي",
+          fr: "Cadre juridique, critères du comité national, portail startup.dz et structure du Pitch Deck",
+          en: "Legal framework, national committee criteria, startup.dz portal, and Pitch Deck outline"
+        },
+        questions: [
+          {
+            id: 1,
+            question: {
+              ar: "ما هو القرار الوزاري 1275 المعدّل والمتمّم بالقرار 008 لسنة 2025؟",
+              fr: "Qu'est-ce que l'arrêté ministériel 1275 modifié et complété par l'arrêté 008/2025 ?",
+              en: "What is Ministerial Decree 1275 as amended and supplemented by Decree 008/2025?"
+            },
+            answer: {
+              ar: "هو آلية تنظيمية أطلقتها وزارة التعليم العالي والبحث العلمي لتمكين طلبة التعليم العالي (ليسانس، ماستر، مهندس، دكتوراه) من إعداد مذكرة تخرج مبتكرة تتوج بالحصول على <strong>شهادة جامعية - مؤسسة ناشئة</strong>، <strong>شهادة جامعية - مؤسسة مصغرة</strong>، أو <strong>شهادة جامعية - براءة اختراع</strong>، بدلاً من المذكرة الأكاديمية التقليدية.",
+              fr: "C'est un dispositif réglementaire lancé par le MESRS permettant aux étudiants (Licence, Master, Ingénieur, Doctorat) de préparer un mémoire de fin d'études innovant sanctionné par un <strong>Diplôme - Startup</strong>, un <strong>Diplôme - Micro-entreprise</strong> ou un <strong>Diplôme - Brevet d'invention</strong>.",
+              en: "It is a regulatory mechanism launched by the Ministry of Higher Education enabling university students (Bachelor's, Master's, Engineering, PhD) to prepare an innovative graduation thesis leading to a <strong>Degree - Startup</strong>, <strong>Degree - Micro-enterprise</strong>, or <strong>Degree - Patent</strong>."
+            }
+          },
+          {
+            id: 2,
+            question: {
+              ar: "ما الجديد الذي جاء به التعديل رقم 008 المؤرخ في 23 فيفري 2025؟",
+              fr: "Quelles sont les nouveautés apportées par l'amendement n° 008 du 23 février 2025 ?",
+              en: "What is new in Amendment No. 008 dated February 23, 2025?"
+            },
+            answer: {
+              ar: "جاء القرار 008 لتبسيط إجراءات التطبيق، وتحديد مسارات المرافقة بوضوح بين <strong>حاضنة الأعمال الجامعية (USTHB-TECHINNOV)</strong> للمشاريع الابتكارية والمؤسسات الناشئة، و<strong>مركز تطوير المقاولاتية (CDE)</strong> للمؤسسات المصغرة، مع تسهيل تشكيل فرق العمل متعددة التخصصات وتحيين معايير التقييم والمناقشة.",
+              fr: "L'arrêté 008 simplifie les procédures d'application et clarifie les parcours d'accompagnement entre l'<strong>Incubateur Universitaire</strong> (projets innovants et startups) et le <strong>Centre de Développement de l'Entrepreneuriat (CDE)</strong> (micro-entreprises), tout en facilitant les équipes pluridisciplinaires.",
+              en: "Decree 008 simplifies implementation procedures and clarifies mentoring tracks between the <strong>University Incubator</strong> (innovative projects and startups) and the <strong>Entrepreneurship Development Center (CDE)</strong> (micro-enterprises), while facilitating multidisciplinary teams."
+            }
+          },
+          {
+            id: 3,
+            question: {
+              ar: "ما هي المسارات الثلاثة المتاحة للطالب في إطار هذا القرار؟",
+              fr: "Quels sont les trois parcours disponibles pour l'étudiant dans ce cadre ?",
+              en: "What are the three graduation tracks available to students under this decree?"
+            },
+            answer: {
+              ar: `• <strong class="text-[#3c57a6]">شهادة جامعية – مؤسسة ناشئة (Startup):</strong> للمشاريع الابتكارية والتكنولوجية ذات القابلية العالية للنمو والتوسع.<br>
+- <strong class="text-[#2ec2b4]">شهادة جامعية – مؤسسة مصغرة (Micro-entreprise):</strong> للمشاريع المقاولاتية الكلاسيكية، الخدماتية، أو الحرفية.<br>
+- <strong class="text-[#03a653]">شهادة جامعية – براءة اختراع (Brevet d'invention):</strong> للأعمال البحثية والتقنية التي تفضي إلى اختراع قابل للحماية لدى معهد INAPI.`,
+              fr: `• <strong class="text-[#3c57a6]">Diplôme – Startup :</strong> Pour les projets innovants et technologiques à fort potentiel de croissance.<br>
+- <strong class="text-[#2ec2b4]">Diplôme – Micro-entreprise :</strong> Pour les projets entrepreneuriaux classiques, de services ou artisanaux.<br>
+- <strong class="text-[#03a653]">Diplôme – Brevet d'invention :</strong> Pour les travaux de recherche aboutissant à une invention brevetable auprès de l'INAPI.`,
+              en: `• <strong class="text-[#3c57a6]">Degree – Startup:</strong> For innovative, tech-driven projects with high growth and scalability potential.<br>
+- <strong class="text-[#2ec2b4]">Degree – Micro-enterprise:</strong> For classic, service-based, or craft entrepreneurial projects.<br>
+- <strong class="text-[#03a653]">Degree – Patent:</strong> For research work resulting in a patentable invention registered with INAPI.`
+            }
+          },
+          {
+            id: 4,
+            question: {
+              ar: "كم يبلغ عدد أعضاء الفريق؟ وهل يمكن الجمع بين تخصصات وكليات مختلفة؟",
+              fr: "Quelle est la taille de l'équipe et peut-on réunir différentes spécialités et facultés ?",
+              en: "How many members can form a team, and can students from different faculties join together?"
+            },
+            answer: {
+              ar: "يتكون الفريق من <strong>طالب واحد إلى 6 طلبة</strong> كحد أقصى في المشروع الواحد. ويُشجَّع بشدة تشكيل فرق متعددة التخصصات من كليات مختلفة بجامعة USTHB (مثلاً: تقني، معلوماتي، وتسيير) لتحقيق التكامل في بناء المشروع.",
+              fr: "L'équipe est composée de <strong>1 à 6 étudiants</strong> maximum par projet. La constitution d'équipes pluridisciplinaires issues de différentes facultés de l'USTHB est vivement encouragée pour assurer la complémentarité des compétences.",
+              en: "A team consists of <strong>1 to 6 students</strong> maximum per project. Forming multidisciplinary teams across different USTHB faculties is strongly encouraged to combine technical, IT, and management skills."
+            }
+          },
+          {
+            id: 5,
+            question: {
+              ar: "كيف يتم الإشراف على المشروع ومناقشته في نهاية السنة الجامعية؟",
+              fr: "Comment se déroulent l'encadrement et la soutenance du projet en fin d'année ?",
+              en: "How are project supervision and thesis defense conducted at the end of the year?"
+            },
+            answer: {
+              ar: "يستفيد الفريق من تأطير مزدوج يجمع بين <strong>مشرف أكاديمي (أستاذ جامعي)</strong> لمتابعة الجانب العلمي، و<strong>مرافق من الحاضنة أو مركز CDE</strong> لمتابعة الجانب المقاولاتي. وتُناقش المذكرة أمام لجنة تضم أساتذة وممثلين عن الحاضنة والقطاع الاقتصادي بناءً على التقرير، العرض التقديمي (Pitch)، النموذج الأولي، ونموذج العمل (BMC).",
+              fr: "L'équipe bénéficie d'un double encadrement : un <strong>encadrant académique</strong> pour le volet scientifique et un <strong>accompagnateur de l'incubateur ou du CDE</strong> pour le volet entrepreneurial. La soutenance s'évalue sur le mémoire, le Pitch, le prototype et le BMC.",
+              en: "The team receives dual supervision: an <strong>academic supervisor</strong> for the scientific aspect and an <strong>incubator or CDE mentor</strong> for the business aspect. The defense is evaluated based on the thesis report, Pitch, prototype, and BMC."
+            }
+          },
+          {
+            id: 6,
+            question: {
+              ar: "ما الفرق بين وسم «مشروع مبتكر» (Label Projet Innovant) ووسم «مؤسسة ناشئة» (Label Startup)؟",
+              fr: "Quelle est la différence entre le Label « Projet Innovant » et le Label « Startup » ?",
+              en: "What is the difference between the 'Innovative Project' Label and the 'Startup' Label?"
+            },
+            answer: {
+              ar: `• <strong class="text-[#3452b5]">وسم «مشروع مبتكر» (Label Projet Innovant):</strong> يُمنح للطلبة أو حاملي المشاريع (أشخاص طبيعيين) <strong>قبل تأسيس الشركة قانونياً</strong>، لإثبات الطابع الابتكاري للفكرة ونموذجها الأولي وتسهيل الحصول على التمويل التأسيسي.<br><br>
+- <strong class="text-[#fa9a21]">وسم «مؤسسة ناشئة» (Label Startup):</strong> يُمنح للمؤسسات <strong>المنشأة قانونياً</strong> (تحوز على سجل تجاري) والتي لا يتعدى عمرها 8 سنوات، وتتميز بطابعها الابتكاري وقابليتها للنمو السريع.`,
+              fr: `• <strong class="text-[#3452b5]">Label « Projet Innovant » :</strong> Accordé aux étudiants ou porteurs de projets (personnes physiques) <strong>avant la création juridique de l'entreprise</strong>, afin de valider l'innovation et faciliter le financement d'amorçage.<br><br>
+- <strong class="text-[#fa9a21]">Label « Startup » :</strong> Accordé aux sociétés <strong>déjà constituées juridiquement</strong> (registre de commerce) de moins de 8 ans, présentant un fort potentiel d'innovation et de scalabilité.`,
+              en: `• <strong class="text-[#3452b5]">'Innovative Project' Label:</strong> Granted to students or project holders (individuals) <strong>prior to legal company incorporation</strong>, validating the innovation and facilitating seed funding.<br><br>
+- <strong class="text-[#fa9a21]">'Startup' Label:</strong> Granted to <strong>legally incorporated companies</strong> under 8 years old with strong innovation and high scalability potential.`
+            }
+          },
+          {
+            id: 7,
+            question: {
+              ar: "ما هي المعايير التفصيلية التي تعتمدها اللجنة الوطنية لمنح علامة (Label)؟",
+              fr: "Quels sont les critères détaillés évalués par le comité national pour octroyer le Label ?",
+              en: "What are the detailed criteria evaluated by the national committee to grant the Label?"
+            },
+            answer: {
+              ar: `تعتمد اللجنة الوطنية على 5 معايير رئيسية في التقييم:<br><br>
+1. <strong>درجة الابتكار:</strong> تقديم حل تقني أو منتج أو خدمة جديدة أو محسّنة بشكل ملموس (أو وجود براءة اختراع).<br>
+2. <strong>قابلية التوسع (Scalability):</strong> قدرة المشروع على النمو السريع وتغطية أسواق واسعة بتكاليف تشغيلية متحكم فيها.<br>
+3. <strong>نضج النموذج الأولي (Prototype / MVP):</strong> وجود نموذج أولي وظيفي قابل للاختبار وليس مجرد تصور نظري.<br>
+4. <strong>جدوى نموذج العمل (Business Model):</strong> وضوح السوق المستهدفة، القيمة المقترحة، ومصادر الإيرادات.<br>
+5. <strong>كفاءة الفريق:</strong> تكامل المؤهلات العلمية والتقنية والتسييرية لأعضاء الفريق المؤسس.`,
+              fr: `Le comité national évalue les dossiers selon 5 critères essentiels :<br><br>
+1. <strong>Degré d'innovation :</strong> Offrir un produit, service ou procédé nouveau ou technologiquement amélioré (ou breveté).<br>
+2. <strong>Potentiel de croissance (Scalabilité) :</strong> Capacité d'expansion rapide sur le marché.<br>
+3. <strong>Maturité du prototype (MVP) :</strong> Présentation d'un prototype fonctionnel ou d'une preuve de concept.<br>
+4. <strong>Viabilité du Business Model :</strong> Clarté du marché cible, de la proposition de valeur et des revenus.<br>
+5. <strong>Compétence de l'équipe :</strong> Complémentarité des profils techniques et managériaux des fondateurs.`,
+              en: `The national committee evaluates applications based on 5 key criteria:<br><br>
+1. <strong>Degree of Innovation:</strong> Offering a new or significantly improved product, service, or process (or registered patent).<br>
+2. <strong>Scalability:</strong> Strong potential for rapid growth and wide market reach.<br>
+3. <strong>Prototype Maturity (MVP):</strong> Having a functional prototype or validated Proof of Concept rather than just an idea.<br>
+4. <strong>Business Model Viability:</strong> Clear target market, value proposition, and revenue streams.<br>
+5. <strong>Team Competence:</strong> Complementary technical, scientific, and business skills among founders.`
+            }
+          },
+          {
+            id: 8,
+            question: {
+              ar: "كيف أُودع ملف طلب العلامة (Label) عبر البوابة الوطنية الرسمية، وما هي الامتيازات الممنوحة؟",
+              fr: "Comment déposer une demande de Label sur le portail national officiel et quels en sont les avantages ?",
+              en: "How do I apply for the Label on the official national portal, and what are its benefits?"
+            },
+            answer: {
+              ar: `يتم إيداع الملف رقمياً بالكامل عبر البوابة الوطنية للمؤسسات الناشئة <strong>(startup.dz)</strong> بعد مراجعته لدى حاضنة USTHB.<br><br>
+                   <strong>أبرز الامتيازات الممنوحة:</strong><br>
+- الأولوية في الحصول على التمويل العمومي (مثل الصندوق الجزائري لتمويل المؤسسات الناشئة ASF).<br>
+- الإعفاءات الضريبية وشبه الجبائية (TAP و IBS/IRG لمدة تصل إلى 4 سنوات).<br>
+- التوطين والمرافقة المجانية أو بتكلفة رمزية داخل الحاضنات والمسرّعات.<br><br>
+                   <a href="https://startup.dz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3452b5] hover:bg-[#293a82] text-white text-xs font-bold transition-colors shadow-xs">
+                     <span>زيارة البوابة الوطنية الرسمية (startup.dz)</span>
+                     <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#fa9a21]"></i>
+                   </a>`,
+              fr: `Le dépôt s'effectue entièrement en ligne sur le portail national officiel <strong>(startup.dz)</strong> après validation par l'incubateur USTHB.<br><br>
+                   <strong>Principaux avantages :</strong><br>
+- Accès prioritaire aux financements publics (Algerian Startup Fund - ASF).<br>
+- Exonérations fiscales et parafiscales (TAP, IBS/IRG jusqu'à 4 ans).<br>
+- Hébergement et accélération au sein des incubateurs.<br><br>
+                   <a href="https://startup.dz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3452b5] hover:bg-[#293a82] text-white text-xs font-bold transition-colors shadow-xs">
+                     <span>Accéder au portail national (startup.dz)</span>
+                     <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#fa9a21]"></i>
+                   </a>`,
+              en: `Applications are submitted online via the official national startup portal <strong>(startup.dz)</strong> after review by USTHB Incubator.<br><br>
+                   <strong>Key Benefits:</strong><br>
+- Priority access to public funding (Algerian Startup Fund - ASF).<br>
+- Tax and parafiscal exemptions (up to 4 years).<br>
+- Hosting and acceleration support within certified incubators.<br><br>
+                   <a href="https://startup.dz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3452b5] hover:bg-[#293a82] text-white text-xs font-bold transition-colors shadow-xs">
+                     <span>Visit Official National Portal (startup.dz)</span>
+                     <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#fa9a21]"></i>
+                   </a>`
+            }
+          },
+          {
+            id: 9,
+            question: {
+              ar: "ما هي الهيكلة النموذجية المعتمدة لإعداد ملف العرض التقديمي (Pitch Deck)؟",
+              fr: "Quelle est la structure type recommandée pour préparer un Pitch Deck ?",
+              en: "What is the recommended standard structure for preparing a Pitch Deck?"
+            },
+            answer: {
+              ar: `لإقناع لجنة التقييم أو لجنة منح العلامة (Label)، يُنصح بهيكلة العرض التقديمي في <strong>10 إلى 12 شريحة</strong> واضحة ومختصرة:<br><br>
+1. <strong>عنوان المشروع والشعار (Titre & Tagline):</strong> اسم المشروع ووصفه في جملة واحدة.<br>
+2. <strong>المشكلة (Problème):</strong> تحديد المشكلة الحقيقية التي يعاني منها الزبائن مدعومة بأرقام.<br>
+3. <strong>الحل المقترح والقيمة المضافة (Solution & Valeur):</strong> كيف يحل منتجك أو خدمتك هذه المشكلة بفعالية.<br>
+4. <strong>النموذج الأولي (Prototype / MVP):</strong> صور حقيقية أو لقطات شاشة توضح عمل المنتج.<br>
+5. <strong>حجم السوق (Taille du marché - TAM/SAM/SOM):</strong> الفئات المستهدفة وحجم الطلب.<br>
+6. <strong>نموذج العمل التجاري (Business Model):</strong> كيف سيحقق المشروع الأرباح (اشتراكات، بيع مباشر، عمولات...).<br>
+7. <strong>الميزة التنافسية (Concurrence & Avantage):</strong> مقارنة مع المنافسين وإبراز التفوق التقني.<br>
+8. <strong>استراتيجية التسويق والنمو (Go-to-Market):</strong> خطة الوصول للزبائن الأوائل.<br>
+9. <strong>التوقعات المالية (Prévisions financières):</strong> تقدير التكاليف والإيرادات لـ 3 سنوات.<br>
+10. <strong>فريق العمل والاحتياجات (Équipe & Besoins):</strong> كفاءات المؤسسين والتمويل أو المرافقة المطلوبة.`,
+              fr: `Pour convaincre le jury ou le comité de labellisation, structurez votre Pitch Deck en <strong>10 à 12 diapositives</strong> percutantes :<br><br>
+1. <strong>Titre & Accroche :</strong> Nom du projet et proposition de valeur en une phrase.<br>
+2. <strong>Problème :</strong> Le besoin réel du marché appuyé par des chiffres.<br>
+3. <strong>Solution & Valeur ajoutée :</strong> Comment votre innovation résout le problème.<br>
+4. <strong>Prototype / MVP :</strong> Visuels ou démonstration du produit fonctionnel.<br>
+5. <strong>Marché cible (TAM/SAM/SOM) :</strong> Segmentation et potentiel de croissance.<br>
+6. <strong>Modèle économique (Business Model) :</strong> Sources de revenus et tarification.<br>
+7. <strong>Avantage concurrentiel :</strong> Positionnement face aux concurrents.<br>
+8. <strong>Stratégie commerciale :</strong> Plan d'acquisition des premiers clients.<br>
+9. <strong>Prévisions financières :</strong> Projections sur 3 ans.<br>
+10. <strong>Équipe & Besoins :</strong> Compétences des fondateurs et ressources recherchées.`,
+              en: `To convince the evaluation jury or Label committee, structure your Pitch Deck into <strong>10 to 12 concise slides</strong>:<br><br>
+1. <strong>Title & Tagline:</strong> Project name and one-sentence value proposition.<br>
+2. <strong>Problem:</strong> The real market pain point backed by data.<br>
+3. <strong>Solution & Value Proposition:</strong> How your innovation effectively solves the problem.<br>
+4. <strong>Prototype / MVP:</strong> Real photos or screenshots of your working prototype.<br>
+5. <strong>Market Size (TAM/SAM/SOM):</strong> Target segments and growth potential.<br>
+6. <strong>Business Model:</strong> How the project generates revenue.<br>
+7. <strong>Competitive Advantage:</strong> Comparison with competitors and unique tech edge.<br>
+8. <strong>Go-to-Market Strategy:</strong> Plan to acquire early adopters.<br>
+9. <strong>Financial Projections:</strong> 3-year revenue and cost estimates.<br>
+10. <strong>Team & Ask:</strong> Founders' expertise and funding/mentoring needs.`
+            }
+          },
+          {
+            id: 10,
+            question: {
+              ar: "ما هي النصائح لتفادي رفض ملف طلب العلامة (Label)؟",
+              fr: "Quels conseils suivre pour éviter le rejet de la demande de Label ?",
+              en: "What tips help avoid rejection of a Label application?"
+            },
+            answer: {
+              ar: `• <strong>إبراز القيمة الابتكارية بوضوح:</strong> تجنب المشاريع التجارية الكلاسيكية ما لم تتضمن تقنية جديدة أو ميزة تنافسية فريدة.<br>
+- <strong>إرفاق فيديو توضيحي للنموذج الأولي:</strong> تصوير فيديو قصير (1-2 دقيقة) يبرهن على عمل النموذج الأولي فعلياً.<br>
+- <strong>مراجعة العرض التقديمي لدى الحاضنة:</strong> الاستفادة من خدمة تصحيح <strong>BMC & Pitch</strong> في حاضنة USTHB قبل الإيداع الرسمي على البوابة الوطنية.`,
+              fr: `• <strong>Mettre en avant l'innovation :</strong> Éviter les projets purement commerciaux classiques sans valeur ajoutée technologique.<br>
+- <strong>Joindre une vidéo démonstrative :</strong> Fournir une courte vidéo (1 à 2 min) montrant le prototype fonctionnel.<br>
+- <strong>Faire relire le dossier à l'incubateur :</strong> Profiter du service de correction <strong>BMC & Pitch</strong> à l'incubateur USTHB avant le dépôt officiel.`,
+              en: `• <strong>Highlight Core Innovation:</strong> Avoid purely traditional commercial models without clear technological differentiation.<br>
+- <strong>Include a Demo Video:</strong> Attach a short video (1–2 mins) showing the working prototype in action.<br>
+- <strong>Review with the Incubator:</strong> Use the <strong>BMC & Pitch</strong> review service at USTHB Incubator before official submission.`
+            }
+          }
+        ]
+      },
+      {
+        // 2. TechInnov Logo Colors: #3c57a6, #293a82, #fa9a21, #f3fdff
+        id: "cat-incubateur",
+        img: "images/logo-incubateur.png",
+        icon: "rocket",
+        theme: {
+          gradient: "linear-gradient(to right, #293a82, #3c57a6)",
+          primary: "#3c57a6",
+          lightBg: "#f3fdff",
+          border: "#3c57a6",
+          accent: "#fa9a21",
+          quickHoverBg: "#3c57a6",
+          quickText: "#ffffff"
+        },
+        shortLabel: { ar: "الحاضنة TECHINNOV", fr: "Incubateur TECHINNOV", en: "TECHINNOV Incubator" },
+        title: {
+          ar: "حاضنة الأعمال الجامعية (USTHB-TECHINNOV)",
+          fr: "Incubateur Universitaire (USTHB-TECHINNOV)",
+          en: "University Business Incubator (USTHB-TECHINNOV)"
+        },
+        subtitle: {
+          ar: "مرافقة المشاريع المبتكرة والمؤسسات الناشئة في إطار القرار 1275 / 008",
+          fr: "Accompagnement des projets innovants et startups sous l'Arrêté 1275 / 008",
+          en: "Mentoring innovative projects and startups under Decree 1275 / 008"
+        },
+        questions: [
+          {
+            id: 1,
+            question: {
+              ar: "ما هو دور حاضنة أعمال USTHB-TECHINNOV في النظام البيئي للجامعة؟",
+              fr: "Quel est le rôle de l'incubateur USTHB-TECHINNOV dans l'écosystème universitaire ?",
+              en: "What is the role of USTHB-TECHINNOV Incubator in the university ecosystem?"
+            },
+            answer: {
+              ar: "تُعد حاضنة الأعمال القلب النابض للابتكار داخل الجامعة، حيث تتكفل باستقبال الطلبة حاملي الأفكار الابتكارية ومرافقتهم تقنياً وتدريبياً من مرحلة الفكرة وحتى إعداد نموذج العمل التجاري (BMC) والـ Pitch Deck للحصول على علامة مشروع مبتكر أو مؤسسة ناشئة.",
+              fr: "L'incubateur est le cœur de l'innovation au sein de l'université. Il accueille les étudiants porteurs d'idées innovantes et les accompagne techniquement et pédagogiquement jusqu'à l'élaboration du BMC et du Pitch Deck pour obtenir le Label.",
+              en: "The incubator is the core hub of innovation at USTHB, welcoming students with innovative ideas and providing technical and business mentoring through BMC and Pitch Deck preparation to obtain the national Label."
+            }
+          },
+          {
+            id: 2,
+            question: {
+              ar: "ما الفرق بين التوجيه نحو الحاضنة والتوجيه نحو مركز تطوير المقاولاتية (CDE)؟",
+              fr: "Quelle différence entre l'orientation vers l'Incubateur et vers le CDE ?",
+              en: "What is the difference between being directed to the Incubator vs. CDE?"
+            },
+            answer: {
+              ar: "تُعنى <strong>الحاضنة (USTHB-TECHINNOV)</strong> بالمشاريع ذات الطابع الابتكاري والتكنولوجي القابلة للتوسع السريع (Start-ups)، بينما يتكفل <strong>مركز تطوير المقاولاتية (CDE)</strong> بالمشاريع الكلاسيكية والحرفية والخدماتية الموجهة لإنشاء مؤسسات مصغرة.",
+              fr: "L'<strong>Incubateur (USTHB-TECHINNOV)</strong> prend en charge les projets innovants et technologiques à forte croissance (Startups), tandis que le <strong>CDE</strong> accompagne les projets classiques, artisanaux ou de services (Micro-entreprises).",
+              en: "The <strong>Incubator (USTHB-TECHINNOV)</strong> handles innovative, tech-driven, scalable projects (Startups), whereas the <strong>CDE</strong> supports classic, craft, and service projects (Micro-enterprises)."
+            }
+          }
+        ]
+      },
+      {
+        // 3. CATI Logo Colors: #0d46a5, #03a653, #fef102, #892c34
+        id: "cat-cati",
+        img: "images/logo-cati.png",
+        icon: "shield-check",
+        theme: {
+          gradient: "linear-gradient(to right, #0d46a5, #03a653)",
+          primary: "#03a653",
+          lightBg: "#f8f69e",
+          border: "#03a653",
+          accent: "#fef102",
+          quickHoverBg: "#03a653",
+          quickText: "#ffffff"
+        },
+        shortLabel: { ar: "مركز CATI", fr: "Centre CATI", en: "CATI Center" },
+        title: {
+          ar: "مركز الدعم التكنولوجي والابتكار (CATI-USTHB)",
+          fr: "Centre d'Appui à la Technologie et à l'Innovation (CATI-USTHB)",
+          en: "Technology and Innovation Support Center (CATI-USTHB)"
+        },
+        subtitle: {
+          ar: "حماية الملكية الفكرية وبراءات الاختراع والبحث في قواعد البيانات التقنية",
+          fr: "Protection de la propriété intellectuelle, brevets et recherche documentaire",
+          en: "Intellectual property protection, patent filing, and technical database search"
+        },
+        questions: [
+          {
+            id: 3,
+            question: {
+              ar: "ما هي مهام مركز الدعم التكنولوجي والابتكار (CATI)؟",
+              fr: "Quelles sont les missions du centre CATI ?",
+              en: "What are the missions of the CATI center?"
+            },
+            answer: {
+              ar: "يعمل مركز CATI بالتنسيق المباشر مع المعهد الوطني الجزائري للملكية الصناعية (INAPI) لمساعدة الطلبة والباحثين على حماية إبداعاتهم الفكرية، وفحص جِدّة الاختراعات، وصياغة وإيداع ملفات براءات الاختراع والعلامات التجارية والرسوم الصناعية.",
+              fr: "Le centre CATI collabore avec l'INAPI pour aider les étudiants et chercheurs à protéger leurs créations, vérifier la nouveauté des inventions, et rédiger/déposer les demandes de brevets d'invention et marques.",
+              en: "CATI works in direct coordination with INAPI to help students and researchers protect their intellectual creations, check invention novelty, and draft/file patent and trademark applications."
+            }
+          },
+          {
+            id: 4,
+            question: {
+              ar: "متى يجب على الطالب حامل المشروع التوجه إلى مركز CATI؟",
+              fr: "Quand l'étudiant porteur de projet doit-il se rapprocher du centre CATI ?",
+              en: "When should a project holder contact the CATI center?"
+            },
+            answer: {
+              ar: "يُنصح بالتوجه إلى مركز CATI في المراحل الأولى لتطوير النموذج الأولي وقبل نشر تفاصيل الاختراع أو عرضه للعموم، وذلك لضمان سرية الفكرة وإجراء البحث في حالة التقنية السابقة (Prior Art Search).",
+              fr: "Il est recommandé de contacter le CATI dès les premières phases du prototype et avant toute divulgation publique de l'invention, afin de garantir la confidentialité et effectuer une recherche d'antériorité.",
+              en: "It is recommended to contact CATI during the early stages of prototype development and before any public disclosure to ensure confidentiality and conduct a Prior Art Search."
+            }
+          }
+        ]
+      },
+      {
+        // 4. CDE Logo Colors: #17d1bc, #2ec2b4, #33bba9, #ccffff, #c4a600
+        id: "cat-cde",
+        img: "images/logo-cde.png",
+        icon: "briefcase",
+        theme: {
+          gradient: "linear-gradient(to right, #33bba9, #17d1bc)",
+          primary: "#2ec2b4",
+          lightBg: "#ccffff",
+          border: "#17d1bc",
+          accent: "#c4a600",
+          quickHoverBg: "#17d1bc",
+          quickText: "#19243a"
+        },
+        shortLabel: { ar: "مركز CDE", fr: "Centre CDE", en: "CDE Center" },
+        title: {
+          ar: "مركز تطوير المقاولاتية (CDE-USTHB)",
+          fr: "Centre de Développement de l'Entrepreneuriat (CDE-USTHB)",
+          en: "Entrepreneurship Development Center (CDE-USTHB)"
+        },
+        subtitle: {
+          ar: "نشر الثقافة المقاولاتية والتكوين في إنشاء وتسيير المؤسسات المصغرة",
+          fr: "Culture entrepreneuriale et formation à la création de micro-entreprises",
+          en: "Entrepreneurial culture and training for micro-enterprise creation"
+        },
+        questions: [
+          {
+            id: 5,
+            question: {
+              ar: "ما هي الخدمات التي يقدمها مركز تطوير المقاولاتية (CDE) للطلبة؟",
+              fr: "Quels services offre le Centre de Développement de l'Entrepreneuriat (CDE) ?",
+              en: "What services does the Entrepreneurship Development Center (CDE) offer?"
+            },
+            answer: {
+              ar: "يقدم المركز دورات تكوينية مكثفة وتطبيقية في مجال المقاولاتية، إعداد مخطط الأعمال (Business Plan)، التسيير المالي والمحاسبي، ودراسة الجدوى، كما يمنح شهادة التأهيل المقاولاتي التي تفتح المجال أمام طلب التمويل لإنشاء مؤسسة مصغرة.",
+              fr: "Le CDE dispense des formations pratiques en entrepreneuriat, élaboration de Business Plan, gestion financière et étude de faisabilité, et délivre l'attestation de qualification entrepreneuriale nécessaire au financement.",
+              en: "CDE provides intensive practical training in entrepreneurship, Business Plan drafting, financial management, and feasibility studies, issuing the entrepreneurial qualification certificate required for funding."
+            }
+          },
+          {
+            id: 6,
+            question: {
+              ar: "هل يمكن لطلبة القرار 1275 الاستفادة من تكوينات مركز CDE؟",
+              fr: "Les étudiants de l'Arrêté 1275 peuvent-ils bénéficier des formations du CDE ?",
+              en: "Can Decree 1275 students benefit from CDE training sessions?"
+            },
+            answer: {
+              ar: "نعم، ينسق مركز CDE بشكل وثيق مع حاضنة الأعمال لتزويد الطلبة بالمهارات الإدارية والمالية اللازمة لتسيير مشاريعهم بعد التخرج.",
+              fr: "Oui, le CDE travaille en étroite synergie avec l'incubateur pour doter les étudiants des compétences administratives et financières indispensables à la gestion de leur future entreprise.",
+              en: "Yes, CDE works in close synergy with the incubator to equip students with the administrative and financial management skills needed after graduation."
+            }
+          }
+        ]
+      },
+      {
+        // 5. Guichet Unique Logo Colors: #458aa7, #19243a, #e7f9fd, #719cac
+        id: "cat-guichet",
+        img: "images/logo-guichet.png",
+        icon: "door-open",
+        theme: {
+          gradient: "linear-gradient(to right, #19243a, #458aa7)",
+          primary: "#458aa7",
+          lightBg: "#e7f9fd",
+          border: "#458aa7",
+          accent: "#719cac",
+          quickHoverBg: "#458aa7",
+          quickText: "#ffffff"
+        },
+        shortLabel: { ar: "الشباك الموحد", fr: "Guichet Unique", en: "One-Stop Shop" },
+        title: {
+          ar: "الشباك الموحد (Guichet Unique - USTHB)",
+          fr: "Guichet Unique (USTHB)",
+          en: "One-Stop Shop (Guichet Unique - USTHB)"
+        },
+        subtitle: {
+          ar: "نقطة الاتصال الموحدة لتسهيل الإجراءات الإدارية والتوجيه",
+          fr: "Point de contact unifié pour faciliter les démarches administratives",
+          en: "Unified contact point for simplifying administrative procedures"
+        },
+        questions: [
+          {
+            id: 7,
+            question: {
+              ar: "ما هو دور الشباك الموحد (Guichet Unique) داخل الجامعة؟",
+              fr: "Quel est le rôle du Guichet Unique au sein de l'université ?",
+              en: "What is the role of the One-Stop Shop within the university?"
+            },
+            answer: {
+              ar: "يمثل الشباك الموحد همزة وصل مباشرة بين الطالب ومختلف الهيئات الإدارية والاقتصادية، حيث يختصر على الطالب عناء التنقل بين المصالح من خلال استقبال ملفاته، توجيهه نحو الجهة المناسبة لمشروعه، وتسهيل الإجراءات القانونية والإدارية.",
+              fr: "Le Guichet Unique fait le lien direct entre l'étudiant et les organismes administratifs et économiques, en centralisant l'accueil des dossiers, l'orientation et la facilitation des formalités juridiques.",
+              en: "The One-Stop Shop acts as a direct bridge between students and administrative/economic bodies, centralizing file reception, project orientation, and legal formalities."
+            }
+          },
+          {
+            id: 8,
+            question: {
+              ar: "ما هي الوثائق والإجراءات التي يسهلها الشباك الموحد؟",
+              fr: "Quelles démarches le Guichet Unique facilite-t-il ?",
+              en: "What procedures does the One-Stop Shop facilitate?"
+            },
+            answer: {
+              ar: "يساعد الشباك الموحد في الاستعلام حول شروط الحصول على صفة المقاول الذاتي، إجراءات السجل التجاري، التوطين، وربط حاملي المشاريع بممثلي الصناديق والوكالات العمومية المرافقة.",
+              fr: "Il renseigne sur le statut d'auto-entrepreneur, les formalités du registre de commerce, la domiciliation et met en relation les porteurs de projets avec les fonds et agences publiques.",
+              en: "It assists with information on self-entrepreneur status, commercial registry procedures, hosting, and connecting project holders with public funding agencies."
+            }
+          }
+        ]
+      },
+      {
+        // 6. NESDA Agency Colors
+        id: "cat-nesda",
+        img: "images/logo-nesda.png",
+        icon: "landmark",
+        theme: {
+          gradient: "linear-gradient(to right, #4c1d95, #6d28d9)",
+          primary: "#6d28d9",
+          lightBg: "#f5f3ff",
+          border: "#6d28d9",
+          accent: "#c4b5fd",
+          quickHoverBg: "#6d28d9",
+          quickText: "#ffffff"
+        },
+        shortLabel: { ar: "وكالة NESDA", fr: "Agence NESDA", en: "NESDA Agency" },
+        title: {
+          ar: "الوكالة الوطنية لدعم وتنمية المقاولاتية (NESDA)",
+          fr: "Agence Nationale d'Appui et de Développement de l'Entrepreneuriat (NESDA)",
+          en: "National Agency for Entrepreneurship Support and Development (NESDA)"
+        },
+        subtitle: {
+          ar: "آليات التمويل والمرافقة المالية والتقنية لإنشاء المؤسسات المصغرة",
+          fr: "Mécanismes de financement et d'accompagnement pour micro-entreprises",
+          en: "Funding mechanisms and technical support for micro-enterprises"
+        },
+        questions: [
+          {
+            id: 9,
+            question: {
+              ar: "ما هي وكالة NESDA وما علاقتها بالطلبة الجامعيين؟",
+              fr: "Qu'est-ce que l'agence NESDA et quel est son lien avec les étudiants ?",
+              en: "What is NESDA and how does it support university students?"
+            },
+            answer: {
+              ar: "وكالة NESDA (سابقاً ANADE) هي الجهاز العمومي المكلف بدعم وتمويل الشباب حاملي المشاريع لإنشاء مؤسساتهم المصغرة. وتتواجد ممثليتها بالتنسيق مع الشباك الموحد ومركز تطوير المقاولاتية لمرافقة الطلبة المتخرجين في تمويل مشاريعهم.",
+              fr: "NESDA (ex-ANADE) est l'organisme public chargé de financer et d'accompagner les jeunes porteurs de projets dans la création de micro-entreprises, en coordination avec le Guichet Unique et le CDE.",
+              en: "NESDA (formerly ANADE) is the public agency responsible for financing and supporting young project holders in establishing micro-enterprises, working alongside the One-Stop Shop and CDE."
+            }
+          },
+          {
+            id: 10,
+            question: {
+              ar: "كيف يمكن للطالب الاستفادة من تمويل NESDA بعد التخرج؟",
+              fr: "Comment bénéficier d'un financement NESDA après l'obtention du diplôme ?",
+              en: "How can a graduate apply for NESDA funding?"
+            },
+            answer: {
+              ar: "بعد إتمام التكوين المقاولاتي والحصول على شهادة التأهيل من مركز CDE، يقوم الطالب بإيداع مخطط أعماله (Business Plan) لدى مصالح NESDA لدراسة الجدوى والمصادقة على التمويل والاستفادة من الامتيازات الجبائية المقررة.",
+              fr: "Après la formation entrepreneuriale et l'obtention de l'attestation du CDE, l'étudiant dépose son Business Plan auprès de NESDA pour l'étude de faisabilité, l'accord de financement et les avantages fiscaux.",
+              en: "After completing entrepreneurial training and obtaining the CDE certificate, the graduate submits their Business Plan to NESDA for feasibility evaluation, funding approval, and tax incentives."
+            }
+          }
+        ]
+      }
+    ];
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("usthb_lang", lang);
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.title = uiTranslations[lang].pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.remove("bg-white", "text-[#293a82]");
+        btn.classList.add("text-white");
+      });
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-white", "text-[#293a82]");
+        activeBtn.classList.remove("text-white");
+      }
+
+      const searchIconWrap = document.getElementById("searchIconWrap");
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const backIcon = document.getElementById("backIcon");
+      if (isAr) {
+        searchIconWrap.className = "absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-[#3c57a6]";
+        clearBtn.className = `absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer ${searchQuery ? '' : 'hidden'}`;
+        searchInput.className = "w-full pr-11 pl-10 py-3 bg-[#f3fdff] border border-[#719cac]/40 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3c57a6] focus:bg-white transition-all text-[#19243a] placeholder-slate-400";
+        if (backIcon) backIcon.setAttribute("data-lucide", "arrow-right");
+      } else {
+        searchIconWrap.className = "absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#3c57a6]";
+        clearBtn.className = `absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer ${searchQuery ? '' : 'hidden'}`;
+        searchInput.className = "w-full pl-11 pr-10 py-3 bg-[#f3fdff] border border-[#719cac]/40 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3c57a6] focus:bg-white transition-all text-[#19243a] placeholder-slate-400";
+        if (backIcon) backIcon.setAttribute("data-lucide", "arrow-left");
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (uiTranslations[lang][key]) el.textContent = uiTranslations[lang][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (uiTranslations[lang][key]) el.placeholder = uiTranslations[lang][key];
+      });
+      document.querySelectorAll("a[data-nav-page]").forEach(link => {
+        link.href = `${link.getAttribute("data-nav-page")}?lang=${lang}`;
+      });
+
+      renderTicker();
+      renderHeaderCards();
+      renderQuickLinks();
+      renderAccordion();
+    }
+
+    function renderTicker() {
+      const tickerEl = document.getElementById("tickerContent");
+      const items = uiTranslations[currentLang].tickerItems;
+      const dotColors = ["#fa9a21", "#17d1bc", "#03a653", "#719cac"];
+      tickerEl.innerHTML = items.map((text, idx) => `
+        <span class="flex items-center gap-2">
+          <span style="background-color: ${dotColors[idx % dotColors.length]};" class="w-2 h-2 rounded-full animate-pulse"></span>
+          <span>${text}</span>
+        </span>
+      `).join("");
+    }
+
+    function renderHeaderCards() {
+      const container = document.getElementById("ecosystemCardsRow");
+      container.innerHTML = ecosystemCardsData.map(card => `
+        <a 
+          href="${card.url}" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          style="border-color: ${card.accentHex}40;"
+          class="group w-full bg-white/10 border rounded-xl p-2.5 sm:p-3 text-center hover:bg-white/15 hover:scale-[1.02] transition-all flex flex-col items-center justify-between cursor-pointer shadow-xs"
+        >
+          <div style="border-color: ${card.accentHex};" class="w-10 h-10 sm:w-11 sm:h-11 mb-1.5 rounded-xl bg-white p-1 shadow-sm flex items-center justify-center overflow-hidden border-2 transition-all shrink-0">
+            <img src="${card.img}" alt="${card.title[currentLang]}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <i data-lucide="${card.icon}" style="color: ${card.iconColor};" class="w-6 h-6 hidden"></i>
+          </div>
+          <div class="flex items-center gap-1 justify-center">
+            <span style="color: ${card.accentHex};" class="text-xs sm:text-sm font-black">${card.title[currentLang]}</span>
+            <i data-lucide="external-link" class="w-3 h-3 text-white/70 group-hover:text-white transition-opacity"></i>
+          </div>
+          <div class="text-[11px] text-white font-medium leading-tight mt-0.5">${card.sub[currentLang]}</div>
+          <div class="text-[9px] text-[#e7f9fd]/80 mt-0.5 leading-tight">${card.tag[currentLang]}</div>
+        </a>
+      `).join("");
+    }
+
+    function renderQuickLinks() {
+      const container = document.getElementById('category-quicklinks');
+      if (!container) return;
+      container.innerHTML = ecosystemCategories.map(cat => `
+        <button 
+          onclick="scrollToCategory('${cat.id}')" 
+          style="border-color: ${cat.theme.border}40;"
+          onmouseover="this.style.backgroundColor='${cat.theme.quickHoverBg}'; this.style.color='${cat.theme.quickText}';"
+          onmouseout="this.style.backgroundColor='#ffffff'; this.style.color='#19243a';"
+          class="w-full px-2 py-2.5 rounded-xl text-xs lg:text-[11px] font-bold bg-white text-[#19243a] border transition-colors flex items-center justify-center gap-1.5 text-center leading-tight cursor-pointer shadow-2xs"
+        >
+          <img src="${cat.img}" alt="" class="w-4 h-4 object-contain shrink-0" />
+          <span>${cat.shortLabel[currentLang]}</span>
+        </button>
+      `).join('');
+    }
+
+    function scrollToCategory(catId) {
+      collapsedCategoryIds.delete(catId);
+      renderAccordion();
+      const el = document.getElementById(`cat-group-${catId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAccordion() {
+      const container = document.getElementById('faq-groups-container');
+      const emptyState = document.getElementById('empty-state');
+      let totalMatched = 0;
+      let html = "";
+
+      ecosystemCategories.forEach((category) => {
+        const matched = category.questions.filter(q => {
+          if (!searchQuery) return true;
+          return q.question.ar.toLowerCase().includes(searchQuery) ||
+                 q.question.fr.toLowerCase().includes(searchQuery) ||
+                 q.question.en.toLowerCase().includes(searchQuery) ||
+                 q.answer[currentLang].toLowerCase().includes(searchQuery) ||
+                 category.title[currentLang].toLowerCase().includes(searchQuery);
+        });
+        if (matched.length === 0) return;
+        totalMatched += matched.length;
+        const isCatCollapsed = collapsedCategoryIds.has(category.id);
+        const t = category.theme;
+
+        html += `
+          <div id="cat-group-${category.id}" style="border-color: ${t.border}45;" class="bg-white rounded-3xl border shadow-sm overflow-hidden transition-all duration-300">
+            <div style="background: ${t.gradient};" class="p-4 sm:p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div style="border-color: ${t.accent};" class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-sm flex items-center justify-center overflow-hidden shrink-0 border-2">
+                  <img src="${category.img}" alt="Logo" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-white">${category.title[currentLang]}</h3>
+                  <p class="text-[11px] text-white/85 mt-0.5">${category.subtitle[currentLang]}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <button onclick="toggleCategoryQuestions('${category.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer">
+                  <i data-lucide="unfold-vertical" class="w-3.5 h-3.5"></i>
+                  <span>${uiTranslations[currentLang].expandCat}</span>
+                </button>
+                <button onclick="toggleCategoryQuestions('${category.id}', false)" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer">
+                  <i data-lucide="fold-vertical" class="w-3.5 h-3.5"></i>
+                  <span>${uiTranslations[currentLang].collapseCat}</span>
+                </button>
+                <button onclick="toggleCategoryVisibility('${category.id}')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                  <i data-lucide="${isCatCollapsed ? 'chevron-down' : 'chevron-up'}" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div style="background-color: ${t.lightBg}40;" class="${isCatCollapsed ? 'hidden' : 'block'} p-3.5 sm:p-5 space-y-3">
+              ${matched.map(q => {
+                const isOpen = openQuestionIds.has(q.id);
+                const cardBorder = isOpen ? t.primary : `${t.border}30`;
+                const badgeBg = isOpen ? t.primary : t.lightBg;
+                const badgeColor = isOpen ? '#ffffff' : '#19243a';
+
+                return `
+                  <div style="border-color: ${cardBorder};" class="bg-white rounded-2xl border shadow-2xs transition-all overflow-hidden">
+                    <button onclick="toggleQuestion(${q.id})" class="w-full text-start p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <span style="background-color: ${badgeBg}; color: ${badgeColor};" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors">${q.id}</span>
+                        <h4 class="font-bold text-[#19243a] text-xs sm:text-sm">${q.question[currentLang]}</h4>
+                      </div>
+                      <div style="background-color: ${isOpen ? t.lightBg : '#f8fafc'}; color: ${isOpen ? t.primary : '#64748b'};" class="w-7 h-7 rounded-lg ${isOpen ? 'rotate-180' : ''} flex items-center justify-center shrink-0 transition-transform">
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                      </div>
+                    </button>
+                    <div class="accordion-content ${isOpen ? 'expanded' : 'collapsed'}">
+                      <div style="background-color: ${t.lightBg}66; border-color: ${t.border}20;" class="px-4 pb-4 pt-2 border-t">
+                        <div style="border-color: ${t.border}30;" class="p-3.5 rounded-xl bg-white border text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          ${q.answer[currentLang]}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (totalMatched === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = html;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleQuestion(id) {
+      if (openQuestionIds.has(id)) openQuestionIds.delete(id);
+      else openQuestionIds.add(id);
+      renderAccordion();
+    }
+    function toggleCategoryQuestions(catId, expand) {
+      const cat = ecosystemCategories.find(c => c.id === catId);
+      if (!cat) return;
+      collapsedCategoryIds.delete(catId);
+      cat.questions.forEach(q => expand ? openQuestionIds.add(q.id) : openQuestionIds.delete(q.id));
+      renderAccordion();
+    }
+    function toggleCategoryVisibility(catId) {
+      if (collapsedCategoryIds.has(catId)) collapsedCategoryIds.delete(catId);
+      else collapsedCategoryIds.add(catId);
+      renderAccordion();
+    }
+    function expandAllGlobal() {
+      collapsedCategoryIds.clear();
+      ecosystemCategories.forEach(c => c.questions.forEach(q => openQuestionIds.add(q.id)));
+      renderAccordion();
+    }
+    function collapseAllGlobal() {
+      openQuestionIds.clear();
+      renderAccordion();
+    }
+    function clearSearch() {
+      document.getElementById('search-input').value = "";
+      searchQuery = "";
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderAccordion();
+    }
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
+      if (searchQuery) expandAllGlobal();
+      else renderAccordion();
+    });
+    setLanguage(currentLang);
+  </script>
+
+  <!-- Floating Visitor Counter (Guichet Unique Dark + CDE Mint + TechInnov Gold) -->
+  <div id="floating-visitor-widget" class="fixed bottom-4 left-4 z-50 flex items-center gap-2.5 bg-[#19243a]/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-xl border border-[#4b5c88]/60 transition-all duration-500 translate-y-10 opacity-0">
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#17d1bc] opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#17d1bc]"></span>
+    </span>
+    <span class="text-xs font-medium text-[#e7f9fd]">عدد الزيارات:</span>
+    <span id="animated-visit-count" class="text-sm font-extrabold text-[#fa9a21] tracking-wider font-mono">0</span>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const widget = document.getElementById("floating-visitor-widget");
+      const countEl = document.getElementById("animated-visit-count");
+      setTimeout(() => {
+        widget.classList.remove("translate-y-10", "opacity-0");
+      }, 300);
+      fetch("https://api.counterapi.dev/v1/usthb-techinnov-faq/visits/up")
+        .then(res => res.json())
+        .then(data => {
+          animateCounter(countEl, 0, data.count || 1, 1500);
+        })
+        .catch(() => {
+          animateCounter(countEl, 0, 1, 1500);
+        });
+      function animateCounter(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          element.textContent = Math.floor(easeOut * (end - start) + start).toLocaleString();
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+    });
+  </script>
+
+  <!-- Scroll to Top Button (TechInnov Theme) -->
+  <button id="scroll-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="العودة إلى الأعلى" class="fixed bottom-16 right-4 z-50 w-11 h-11 rounded-2xl bg-[#293a82] hover:bg-[#3c57a6] text-white shadow-xl border border-[#fa9a21]/60 flex items-center justify-center transition-all duration-300 translate-y-10 opacity-0 pointer-events-none cursor-pointer group">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#fa9a21] transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const scrollBtn = document.getElementById("scroll-to-top-btn");
+      if (window.scrollY > 300) {
+        scrollBtn.classList.remove("translate-y-10", "opacity-0", "pointer-events-none");
+      } else {
+        scrollBtn.classList.add("translate-y-10", "opacity-0", "pointer-events-none");
+      }
+    });
+  </script>
+</body>
+</html>
